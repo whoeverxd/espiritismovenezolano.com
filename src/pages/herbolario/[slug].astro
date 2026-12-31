@@ -1,0 +1,132 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import EditorialMeta from '../../components/EditorialMeta.astro';
+import SafetyNotice from '../../components/SafetyNotice.astro';
+import SourcesList from '../../components/SourcesList.astro';
+import RelatedContent, { type RelatedLink } from '../../components/RelatedContent.astro';
+import AdSlot from '../../components/AdSlot.astro';
+
+export async function getStaticPaths() {
+	const entries = await getCollection('herbolario');
+	return entries.map((entry) => ({
+		params: { slug: entry.id },
+		props: { entry },
+	}));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const allPracticas = await getCollection('practicas');
+const related: RelatedLink[] = allPracticas
+	.filter((p) => entry.data.practicasRelacionadas.includes(p.id))
+	.map((p) => ({
+		href: `/biblioteca/${p.id}/`,
+		titulo: p.data.titulo,
+		tipo: 'Biblioteca práctica',
+		resumen: p.data.resumen,
+	}));
+
+const articleJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Article',
+	headline: entry.data.nombreComun,
+	description: entry.data.resumen,
+	inLanguage: 'es',
+	datePublished: entry.data.fechaPublicacion.toISOString(),
+	dateModified: entry.data.fechaRevision.toISOString(),
+	author: { '@type': 'Organization', name: entry.data.autor },
+};
+---
+
+<BaseLayout
+	title={`${entry.data.nombreComun} · Herbolario`}
+	description={entry.data.resumen}
+	ogType="article"
+	publishedTime={entry.data.fechaPublicacion}
+	modifiedTime={entry.data.fechaRevision}
+	author={entry.data.autor}
+	jsonLd={articleJsonLd}
+	pagefindBody={true}
+>
+	<article class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+		<Breadcrumb
+			items={[
+				{ label: 'Inicio', href: '/' },
+				{ label: 'Herbolario', href: '/herbolario/' },
+				{ label: entry.data.nombreComun },
+			]}
+		/>
+
+		<header>
+			<p class="text-xs font-semibold uppercase tracking-wider text-forest">
+				{entry.data.tipoElemento === 'planta' ? 'Ficha de planta' : 'Elemento ritual'}
+			</p>
+			<h1 class="mt-2 font-serif text-3xl font-bold leading-tight text-ink sm:text-4xl">
+				{entry.data.nombreComun}
+			</h1>
+
+			<div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-muted">
+				{
+					entry.data.nombreBotanico && entry.data.botanicaVerificada ? (
+						<span>
+							<strong class="font-medium text-ink">Nombre botánico:</strong>{' '}
+							<em>{entry.data.nombreBotanico}</em>
+						</span>
+					) : (
+						entry.data.tipoElemento === 'planta' && (
+							<span class="text-xs italic">Identificación botánica pendiente de verificación</span>
+						)
+					)
+				}
+				{
+					entry.data.nombresRegionales.length > 0 && (
+						<span>
+							<strong class="font-medium text-ink">Nombres regionales:</strong>{' '}
+							{entry.data.nombresRegionales.join(', ')}
+						</span>
+					)
+				}
+			</div>
+
+			<p class="mt-4 text-lg leading-relaxed text-ink-muted">{entry.data.resumen}</p>
+		</header>
+
+		<EditorialMeta
+			seccion="Herbolario"
+			tradicion={entry.data.tradicion}
+			fuenteTipo={entry.data.fuenteTipo}
+			region={entry.data.region}
+			autor={entry.data.autor}
+			revisor={entry.data.revisor}
+			estadoEditorial={entry.data.estadoEditorial}
+			fechaPublicacion={entry.data.fechaPublicacion}
+			fechaRevision={entry.data.fechaRevision}
+		/>
+
+		<div class="my-6 rounded-xl border border-border bg-surface p-5">
+			<h2 class="font-serif text-base font-bold text-ink">Uso tradicional atribuido</h2>
+			<p class="mt-2 text-sm leading-relaxed text-ink-muted">
+				{entry.data.usosTradicionalesResumen}
+			</p>
+		</div>
+
+		<SafetyNotice
+			title="Advertencias de toxicidad, uso y seguridad"
+			items={entry.data.advertenciasSeguridad}
+			showMedicalDisclaimer={true}
+		/>
+
+		<div class="prose-editorial mt-8">
+			<Content />
+		</div>
+
+		<AdSlot slotId="end-article" />
+
+		<SourcesList fuentes={entry.data.fuentes} />
+
+		<RelatedContent items={related} />
+	</article>
+</BaseLayout>

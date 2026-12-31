@@ -1,0 +1,25 @@
+---
+interface Props {
+	slotId: 'in-article' | 'end-article' | 'sidebar';
+	label?: string;
+}
+
+const { slotId, label = 'Publicidad' } = Astro.props;
+const adsEnabled = import.meta.env.PUBLIC_ADS_ENABLED === 'true';
+---
+
+{
+	adsEnabled && (
+		<aside
+			aria-label={label}
+			data-ad-slot={slotId}
+			data-pagefind-ignore
+			class="my-8 rounded-xl border border-dashed border-border bg-ivory-dark/50 p-4 text-center"
+		>
+			<p class="text-[10px] font-semibold uppercase tracking-widest text-ink-muted">{label}</p>
+			<div class="mt-2 min-h-[90px] flex items-center justify-center text-xs text-ink-muted">
+				Espacio reservado para anuncio ({slotId})
+			</div>
+		</aside>
+	)
+}

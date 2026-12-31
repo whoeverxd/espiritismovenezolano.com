@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+	--color-ivory: #faf8f5;
+	--color-ivory-dark: #f2ece3;
+	--color-surface: #ffffff;
+	--color-ink: #1c1a17;
+	--color-ink-muted: #57524a;
+	--color-forest: #1f4b3c;
+	--color-forest-dark: #15362b;
+	--color-earth: #7c3f1d;
+	--color-earth-dark: #5f2e14;
+	--color-gold: #a67c37;
+	--color-border: #e4dccf;
+	--color-warning-bg: #fdf5eb;
+	--color-warning-border: #d99b4e;
+	--color-warning-text: #6e3d0a;
+
+	--font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+	--font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+	html {
+		background-color: var(--color-ivory);
+		color: var(--color-ink);
+		font-family: var(--font-sans);
+		scroll-behavior: smooth;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	body {
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+		line-height: 1.65;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		font-family: var(--font-serif);
+		color: var(--color-ink);
+		letter-spacing: -0.01em;
+	}
+
+	a {
+		text-underline-offset: 0.2em;
+	}
+}
+
+/* Editorial prose styling for MDX/Markdown content */
+.prose-editorial {
+	font-size: 1.0625rem;
+	line-height: 1.8;
+	color: var(--color-ink);
+}
+
+.prose-editorial > * + * {
+	margin-top: 1.25rem;
+}
+
+.prose-editorial h2 {
+	margin-top: 2.25rem;
+	margin-bottom: 0.75rem;
+	padding-bottom: 0.4rem;
+	border-bottom: 1px solid var(--color-border);
+	font-size: 1.6rem;
+	line-height: 1.25;
+	font-weight: 700;
+}
+
+.prose-editorial h3 {
+	margin-top: 1.75rem;
+	margin-bottom: 0.5rem;
+	font-size: 1.25rem;
+	line-height: 1.35;
+	font-weight: 700;
+	color: var(--color-forest);
+}
+
+.prose-editorial ul,
+.prose-editorial ol {
+	padding-left: 1.5rem;
+}
+
+.prose-editorial ul {
+	list-style-type: disc;
+}
+
+.prose-editorial ol {
+	list-style-type: decimal;
+}
+
+.prose-editorial li + li {
+	margin-top: 0.45rem;
+}
+
+.prose-editorial blockquote {
+	border-left: 3px solid var(--color-gold);
+	background-color: var(--color-ivory-dark);
+	padding: 1rem 1.25rem;
+	border-radius: 0 0.5rem 0.5rem 0;
+	font-style: italic;
+	color: var(--color-ink-muted);
+}
+
+.prose-editorial a {
+	color: var(--color-forest);
+	font-weight: 500;
+	text-decoration: underline;
+}
+
+.prose-editorial a:hover {
+	color: var(--color-earth);
+}
+
+.prose-editorial table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.95rem;
+	margin-top: 1.5rem;
+	margin-bottom: 1.5rem;
+}
+
+.prose-editorial th,
+.prose-editorial td {
+	border: 1px solid var(--color-border);
+	padding: 0.65rem 0.85rem;
+	text-align: left;
+	vertical-align: top;
+}
+
+.prose-editorial th {
+	background-color: var(--color-ivory-dark);
+	font-weight: 600;
+}
+
+/* Pagefind UI theme harmonization */
+:root {
+	--pagefind-ui-scale: 0.95;
+	--pagefind-ui-primary: #1f4b3c;
+	--pagefind-ui-text: #1c1a17;
+	--pagefind-ui-background: #ffffff;
+	--pagefind-ui-border: #e4dccf;
+	--pagefind-ui-tag: #f2ece3;
+	--pagefind-ui-border-width: 1px;
+	--pagefind-ui-border-radius: 0.75rem;
+	--pagefind-ui-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}

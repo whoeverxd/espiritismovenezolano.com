@@ -1,0 +1,74 @@
+---
+import {
+	TIPOS_FUENTE,
+	TRADICIONES,
+	formatDateES,
+	type TipoFuente,
+	type TradicionSlug,
+} from '../lib/taxonomy';
+
+interface Props {
+	href: string;
+	titulo: string;
+	resumen: string;
+	tradicion: TradicionSlug;
+	fuenteTipo?: TipoFuente;
+	badge?: string;
+	metaExtra?: string;
+	fechaRevision?: Date;
+}
+
+const { href, titulo, resumen, tradicion, fuenteTipo, badge, metaExtra, fechaRevision } =
+	Astro.props;
+---
+
+<article
+	class="group flex h-full flex-col justify-between rounded-xl border border-border bg-surface p-5 transition-all hover:border-forest hover:shadow-sm"
+>
+	<div>
+		<div class="flex flex-wrap items-center gap-2 text-[11px]">
+			{
+				badge && (
+					<span class="rounded-full bg-forest/10 px-2.5 py-0.5 font-semibold text-forest">
+						{badge}
+					</span>
+				)
+			}
+			<span class="rounded-full bg-ivory-dark px-2.5 py-0.5 font-medium text-ink-muted">
+				{TRADICIONES[tradicion].short}
+			</span>
+			{
+				metaExtra && (
+					<span class="rounded-full border border-border px-2.5 py-0.5 text-ink-muted">
+						{metaExtra}
+					</span>
+				)
+			}
+		</div>
+
+		<h3 class="mt-3 font-serif text-lg font-bold leading-snug text-ink group-hover:text-forest">
+			<a href={href} class="no-underline after:absolute after:inset-0">
+				{titulo}
+			</a>
+		</h3>
+
+		<p class="mt-2 text-sm leading-relaxed text-ink-muted">{resumen}</p>
+	</div>
+
+	<div class="mt-4 flex items-center justify-between border-t border-border/60 pt-3 text-xs text-ink-muted">
+		<span>{fuenteTipo ? TIPOS_FUENTE[fuenteTipo] : 'Ficha de consulta'}</span>
+		{
+			fechaRevision ? (
+				<time datetime={fechaRevision.toISOString()}>{formatDateES(fechaRevision)}</time>
+			) : (
+				<span class="font-medium text-earth">Leer →</span>
+			)
+		}
+	</div>
+</article>
+
+<style>
+	article {
+		position: relative;
+	}
+</style>

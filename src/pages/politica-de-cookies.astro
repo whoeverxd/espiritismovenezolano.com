@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+	title="Política de cookies"
+	description="Información sobre el uso de cookies técnicas, analíticas y publicitarias en EspiritismoVenezolano.com."
+>
+	<article class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+		<Breadcrumb items={[{ label: 'Inicio', href: '/' }, { label: 'Política de cookies' }]} />
+
+		<h1 class="font-serif text-3xl font-bold text-ink sm:text-4xl">Política de cookies</h1>
+
+		<div class="prose-editorial mt-6">
+			<p>
+				Las cookies son pequeños archivos de texto que el navegador almacena para recordar
+				preferencias o permitir ciertas funciones técnicas.
+			</p>
+
+			<h2>Tipos de cookies que puede utilizar este sitio</h2>
+			<ul>
+				<li>
+					<strong>Cookies técnicas o necesarias:</strong> garantizan el funcionamiento básico y la
+					seguridad del sitio.
+				</li>
+				<li>
+					<strong>Cookies de analítica (si se activan):</strong> permiten medir de forma estadística
+					las páginas visitadas y el rendimiento del portal.
+				</li>
+				<li>
+					<strong>Cookies publicitarias de terceros (en etapas con anuncios activos):</strong>{' '}
+					utilizadas por proveedores como Google AdSense para mostrar anuncios relevantes y limitar
+					la frecuencia de impresión.
+				</li>
+			</ul>
+
+			<h2>Cómo gestionar o desactivar cookies</h2>
+			<p>
+				Puedes bloquear, restringir o eliminar las cookies en cualquier momento desde la
+				configuración de tu navegador (Chrome, Safari, Firefox, Edge u otros). Desactivar cookies de
+				terceros no impide leer los contenidos editoriales de EspiritismoVenezolano.com.
+			</p>
+		</div>
+	</article>
+</BaseLayout>

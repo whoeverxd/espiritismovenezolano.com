@@ -1,0 +1,36 @@
+---
+import '../styles/global.css';
+import SEO, { type SEOProps } from '../components/SEO.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props extends SEOProps {
+	pagefindBody?: boolean;
+}
+
+const { pagefindBody = false, ...seoProps } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<SEO {...seoProps} />
+	</head>
+	<body class="bg-ivory text-ink antialiased">
+		<a
+			href="#contenido-principal"
+			class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-forest focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ivory"
+		>
+			Saltar al contenido principal
+		</a>
+		<Header />
+		<main
+			id="contenido-principal"
+			class="flex-1"
+			{...(pagefindBody ? { 'data-pagefind-body': '' } : {})}
+		>
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>

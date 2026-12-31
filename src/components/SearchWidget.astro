@@ -1,0 +1,86 @@
+---
+interface Props {
+	id?: string;
+	placeholder?: string;
+	compact?: boolean;
+}
+
+const {
+	id = 'buscador-pagefind',
+	placeholder = 'Buscar entidades, cortes, plantas, prácticas, términos...',
+	compact = false,
+} = Astro.props;
+---
+
+<div class="w-full" data-search-wrapper={id}>
+	<div id={id} class="pagefind-container"></div>
+	<noscript>
+		<p class="rounded-lg border border-border bg-surface p-3 text-xs text-ink-muted">
+			Activa JavaScript para utilizar el buscador interactivo, o explora directamente por{' '}
+			<a href="/enciclopedia/" class="text-forest underline">Enciclopedia</a>,{' '}
+			<a href="/biblioteca/" class="text-forest underline">Biblioteca práctica</a> y{' '}
+			<a href="/herbolario/" class="text-forest underline">Herbolario</a>.
+		</p>
+	</noscript>
+</div>
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+<script is:inline define:vars={{ id, placeholder, compact }}>
+	window.addEventListener('DOMContentLoaded', () => {
+		const container = document.getElementById(id);
+		if (!container) return;
+
+		const script = document.createElement('script');
+		script.src = '/pagefind/pagefind-ui.js';
+		script.onload = () => {
+			if (typeof window.PagefindUI !== 'function') return;
+			const ui = new window.PagefindUI({
+				element: `#${id}`,
+				showSubResults: !compact,
+				showImages: false,
+				resetStyles: false,
+				translations: {
+					placeholder,
+					clear_search: 'Limpiar',
+					load_more: 'Cargar más resultados',
+					search_label: 'Buscar en Espiritismo Venezolano',
+					filters_label: 'Filtrar resultados',
+					zero_results: 'No se encontraron fichas para "[SEARCH_TERM]"',
+					many_results: '[COUNT] resultados encontrados para "[SEARCH_TERM]"',
+					one_result: '1 resultado encontrado para "[SEARCH_TERM]"',
+					alt_search: 'Mostrando resultados para "[DIFFERENT_TERM]"',
+					search_suggestion: '¿Quisiste buscar alguno de estos términos?',
+					searching: 'Buscando "[SEARCH_TERM]"...',
+				},
+			});
+
+			const params = new URLSearchParams(window.location.search);
+			const q = params.get('q');
+			if (q) {
+				ui.triggerSearch(q);
+			}
+		};
+		script.onerror = () => {
+			container.innerHTML = `
+				<form action="/buscar/" method="get" class="flex gap-2">
+					<input
+						type="search"
+						name="q"
+						placeholder="${placeholder}"
+						class="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-ink placeholder:text-ink-muted focus:border-forest focus:outline-none"
+					/>
+					<button
+						type="submit"
+						class="rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-ivory hover:bg-forest-dark"
+					>
+						Buscar
+					</button>
+				</form>
+				<p class="mt-2 text-xs text-ink-muted">
+					Índice de búsqueda disponible tras ejecutar <code>npm run build</code> (Pagefind).
+				</p>
+			`;
+		};
+		document.head.appendChild(script);
+	});
+</script>

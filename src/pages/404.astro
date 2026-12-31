@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Página no encontrada (404)" noindex={true}>
+	<div class="mx-auto max-w-xl px-4 py-20 text-center sm:px-6">
+		<p class="text-xs font-semibold uppercase tracking-widest text-earth">Error 404</p>
+		<h1 class="mt-2 font-serif text-3xl font-bold text-ink sm:text-4xl">
+			No encontramos esta página
+		</h1>
+		<p class="mt-4 text-sm leading-relaxed text-ink-muted">
+			Es posible que la ficha haya cambiado de dirección o que aún se encuentre en preparación.
+			Puedes volver al inicio o buscar directamente en nuestra biblioteca.
+		</p>
+		<div class="mt-8 flex flex-wrap justify-center gap-3">
+			<a
+				href="/"
+				class="rounded-xl bg-forest px-5 py-2.5 text-sm font-semibold text-ivory hover:bg-forest-dark"
+			>
+				Ir al inicio
+			</a>
+			<a
+				href="/buscar/"
+				class="rounded-xl border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:border-forest"
+			>
+				Abrir buscador
+			</a>
+		</div>
+	</div>
+</BaseLayout>

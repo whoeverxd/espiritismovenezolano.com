@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+	title="Política de privacidad"
+	description="Información sobre el tratamiento de datos, analítica, comunicaciones y futura publicidad en EspiritismoVenezolano.com."
+>
+	<article class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+		<Breadcrumb items={[{ label: 'Inicio', href: '/' }, { label: 'Política de privacidad' }]} />
+
+		<h1 class="font-serif text-3xl font-bold text-ink sm:text-4xl">Política de privacidad</h1>
+
+		<div class="prose-editorial mt-6">
+			<p>
+				En <strong>EspiritismoVenezolano.com</strong> respetamos la privacidad de quienes consultan
+				el portal. Esta política explica qué datos pueden recopilarse y con qué finalidad.
+			</p>
+
+			<h2>Datos recopilados durante la navegación</h2>
+			<p>
+				Puedes consultar toda la biblioteca sin crear cuenta ni proporcionar datos personales. El
+				servidor web puede registrar de forma temporal datos técnicos estándar (como dirección IP,
+				navegador, página solicitada y fecha) estrictamente para seguridad, prevención de abuso y
+				mantenimiento técnico.
+			</p>
+
+			<h2>Analítica y medición de audiencia</h2>
+			<p>
+				Para comprender qué temas son más útiles para los lectores y mejorar la calidad del sitio,
+				podemos emplear herramientas de medición de tráfico y rendimiento (como Google Search Console
+				o servicios de analítica web). Estos datos se utilizan de forma agregada.
+			</p>
+
+			<h2>Publicidad de terceros</h2>
+			<p>
+				En futuras etapas, el portal puede incorporar redes publicitarias (como Google AdSense) para
+				financiar el acceso gratuito a la biblioteca. Dichos proveedores pueden utilizar cookies o
+				identificadores conforme a sus propias políticas de privacidad y a la configuración de
+				consentimiento del usuario.
+			</p>
+
+			<h2>Comunicaciones voluntarias</h2>
+			<p>
+				Si nos escribes para enviar una corrección, sugerencia o consulta editorial, utilizaremos tu
+				dirección de correo únicamente para responder a tu mensaje. No vendemos ni cedemos correos a
+				terceros.
+			</p>
+
+			<h2>Derechos y contacto</h2>
+			<p>
+				Puedes solicitar información, rectificación o eliminación de cualquier comunicación enviada a
+				través de nuestra página de <a href="/contacto/">Contacto</a>.
+			</p>
+		</div>
+	</article>
+</BaseLayout>

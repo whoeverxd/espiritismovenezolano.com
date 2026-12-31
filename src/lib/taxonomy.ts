@@ -1,0 +1,220 @@
+export const TRADICIONES = {
+	marialioncera: {
+		label: 'Tradición Marialioncera',
+		short: 'Marialioncera',
+		description:
+			'Culto a María Lionza, las Tres Potencias, las cortes espirituales, la Montaña de Sorte y la religiosidad popular venezolana.',
+	},
+	kardeciana: {
+		label: 'Espiritismo Kardeciano',
+		short: 'Kardeciana',
+		description:
+			'Doctrina codificada por Allan Kardec en el siglo XIX y su recepción histórica en Venezuela y América Latina.',
+	},
+	yoruba: {
+		label: 'Tradición Yoruba / Regla de Osha',
+		short: 'Yoruba',
+		description:
+			'Corrientes afrocubanas y yorubas con presencia e intercambio cultural en la religiosidad venezolana contemporánea.',
+	},
+	afrocaribena: {
+		label: 'Tradiciones Afrocaribeñas',
+		short: 'Afrocaribeña',
+		description:
+			'Prácticas y memorias espirituales afrodescendientes presentes en el Caribe y la costa venezolana.',
+	},
+	'devocion-popular': {
+		label: 'Devoción Popular',
+		short: 'Devoción popular',
+		description:
+			'Ánimas, santos populares, personajes históricos venerados y expresiones de fe local en Venezuela.',
+	},
+	mitologia: {
+		label: 'Mitología y Oralidad',
+		short: 'Mitología',
+		description:
+			'Relatos fundacionales, seres míticos, leyendas indígenas y memoria oral del territorio venezolano.',
+	},
+	transversal: {
+		label: 'Enfoque Comparado / Transversal',
+		short: 'Transversal',
+		description:
+			'Contenidos que abarcan varias corrientes, comparativas históricas o glosarios generales.',
+	},
+} as const;
+
+export type TradicionSlug = keyof typeof TRADICIONES;
+
+export const TIPOS_FIGURA = {
+	'personaje-historico': 'Personaje histórico',
+	'entidad-tradicion-oral': 'Entidad de tradición oral',
+	'figura-religiosa': 'Figura religiosa / devocional',
+	deidad: 'Deidad',
+	'ser-mitologico': 'Ser mitológico',
+} as const;
+
+export type TipoFigura = keyof typeof TIPOS_FIGURA;
+
+export const CATEGORIAS_PRACTICA = {
+	ritual: 'Ritual',
+	conjuro: 'Conjuro',
+	tabaco: 'Tabaco',
+	bano: 'Baño espiritual',
+	despojo: 'Despojo',
+	velacion: 'Velación',
+	altar: 'Altar',
+	preparacion: 'Preparación tradicional',
+} as const;
+
+export type CategoriaPractica = keyof typeof CATEGORIAS_PRACTICA;
+
+export const TIPOS_FUENTE = {
+	'investigacion-academica': 'Investigación académica',
+	libro: 'Libro / Bibliografía',
+	archivo: 'Archivo histórico',
+	testimonio: 'Testimonio documentado',
+	'tradicion-oral': 'Tradición oral',
+	colaborador: 'Aporte editorial revisado',
+} as const;
+
+export type TipoFuente = keyof typeof TIPOS_FUENTE;
+
+export const NIVELES = {
+	introductorio: 'Introductorio',
+	intermedio: 'Intermedio',
+	avanzado: 'Avanzado',
+} as const;
+
+export type Nivel = keyof typeof NIVELES;
+
+export const TEMAS_HISTORIA = {
+	historia: 'Historia del culto',
+	lugar: 'Lugar sagrado y geografía',
+	celebracion: 'Celebración y fecha',
+	personaje: 'Personaje histórico',
+	sincretismo: 'Sincretismo cultural',
+	'estudio-cultural': 'Estudio cultural',
+} as const;
+
+export type TemaHistoria = keyof typeof TEMAS_HISTORIA;
+
+export const FORMATOS_APRENDIZAJE = {
+	guia: 'Guía introductoria',
+	comparativa: 'Comparativa',
+	faq: 'Preguntas frecuentes',
+	concepto: 'Concepto clave',
+} as const;
+
+export type FormatoAprendizaje = keyof typeof FORMATOS_APRENDIZAJE;
+
+export const CORTES = {
+	'tres-potencias': {
+		nombre: 'Las Tres Potencias',
+		descripcion:
+			'Núcleo simbólico principal del espiritismo marialioncero venezolano: María Lionza, el Cacique Guaicaipuro y el Negro Felipe.',
+	},
+	'corte-india': {
+		nombre: 'Corte India',
+		descripcion:
+			'Caciques, guerreros y figuras asociadas a la memoria indígena venezolana, la tierra y la protección.',
+	},
+	'corte-medica': {
+		nombre: 'Corte Médica',
+		descripcion:
+			'Médicos históricos y figuras vinculadas en la devoción popular a la salud, el cuidado y el consuelo.',
+	},
+	'corte-libertadora': {
+		nombre: 'Corte Libertadora',
+		descripcion:
+			'Próceres y figuras históricas de la independencia venezolana presentes en la religiosidad popular.',
+	},
+	'corte-negra': {
+		nombre: 'Corte Negra',
+		descripcion:
+			'Entidades vinculadas a la memoria afrovenezolana, la fortaleza y el sincretismo cultural.',
+	},
+	'corte-chamarrera': {
+		nombre: 'Corte Chamarrera',
+		descripcion:
+			'Curanderos, llaneros, campesinos y sabios populares de tradición oral venezolana.',
+	},
+} as const;
+
+export type CorteSlug = keyof typeof CORTES;
+
+export const ESTADOS_EDITORIALES = {
+	revisado: {
+		label: 'Revisado editorialmente',
+		tone: 'forest',
+	},
+	'borrador-revision': {
+		label: 'Ficha base · En revisión editorial',
+		tone: 'warning',
+	},
+	'en-actualizacion': {
+		label: 'En actualización de fuentes',
+		tone: 'muted',
+	},
+} as const;
+
+export type EstadoEditorial = keyof typeof ESTADOS_EDITORIALES;
+
+export const SECCIONES_PORTAL = [
+	{
+		slug: 'enciclopedia',
+		href: '/enciclopedia',
+		title: 'Enciclopedia espiritual',
+		short: 'Enciclopedia',
+		description:
+			'Fichas estructuradas de entidades, cortes, figuras históricas, devociones y seres mitológicos.',
+	},
+	{
+		slug: 'biblioteca',
+		href: '/biblioteca',
+		title: 'Biblioteca práctica',
+		short: 'Biblioteca',
+		description:
+			'Tabacos, altares, velaciones, baños, despojos y rituales documentados con contexto, variantes y precauciones.',
+	},
+	{
+		slug: 'herbolario',
+		href: '/herbolario',
+		title: 'Herbolario y elementos',
+		short: 'Herbolario',
+		description:
+			'Plantas, nombres regionales, usos tradicionales atribuidos, elementos rituales y advertencias de seguridad.',
+	},
+	{
+		slug: 'historia',
+		href: '/historia',
+		title: 'Historia y tradiciones',
+		short: 'Historia',
+		description:
+			'Historia del culto, Montaña de Sorte, oralidad, sincretismo, celebraciones y estudios culturales.',
+	},
+	{
+		slug: 'aprendizaje',
+		href: '/aprendizaje',
+		title: 'Aprendizaje y glosario',
+		short: 'Aprendizaje',
+		description:
+			'Guías ordenadas para principiantes, comparativas entre corrientes, preguntas frecuentes y glosario.',
+	},
+	{
+		slug: 'oraciones',
+		href: '/oraciones',
+		title: 'Biblioteca de oraciones',
+		short: 'Oraciones',
+		description:
+			'Oraciones y plegarias clasificadas por tradición, figura o contexto, con su procedencia documentada.',
+	},
+] as const;
+
+export function formatDateES(date: Date): string {
+	return new Intl.DateTimeFormat('es-VE', {
+		day: 'numeric',
+		month: 'long',
+		year: 'numeric',
+		timeZone: 'UTC',
+	}).format(date);
+}

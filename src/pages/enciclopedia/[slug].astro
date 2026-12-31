@@ -1,0 +1,164 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import EditorialMeta from '../../components/EditorialMeta.astro';
+import SourcesList from '../../components/SourcesList.astro';
+import RelatedContent, { type RelatedLink } from '../../components/RelatedContent.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { CORTES, TIPOS_FIGURA } from '../../lib/taxonomy';
+
+export async function getStaticPaths() {
+	const entries = await getCollection('entidades');
+	return entries.map((entry) => ({
+		params: { slug: entry.id },
+		props: { entry },
+	}));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const [allEntidades, allPracticas, allGlosario] = await Promise.all([
+	getCollection('entidades'),
+	getCollection('practicas'),
+	getCollection('glosario'),
+]);
+
+const related: RelatedLink[] = [
+	...allEntidades
+		.filter((e) => entry.data.entidadesRelacionadas.includes(e.id))
+		.map((e) => ({
+			href: `/enciclopedia/${e.id}/`,
+			titulo: e.data.nombre,
+			tipo: 'Enciclopedia',
+			resumen: e.data.resumen,
+		})),
+	...allPracticas
+		.filter((p) => entry.data.practicasRelacionadas.includes(p.id))
+		.map((p) => ({
+			href: `/biblioteca/${p.id}/`,
+			titulo: p.data.titulo,
+			tipo: 'Biblioteca práctica',
+			resumen: p.data.resumen,
+		})),
+	...allGlosario
+		.filter((g) => entry.data.glosarioRelacionado.includes(g.id))
+		.map((g) => ({
+			href: `/glosario/#${g.id}`,
+			titulo: g.data.termino,
+			tipo: 'Glosario',
+			resumen: g.data.definicionCorta,
+		})),
+];
+
+const corteInfo = entry.data.corte ? CORTES[entry.data.corte] : null;
+
+const articleJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Article',
+	headline: entry.data.nombre,
+	description: entry.data.resumen,
+	inLanguage: 'es',
+	datePublished: entry.data.fechaPublicacion.toISOString(),
+	dateModified: entry.data.fechaRevision.toISOString(),
+	author: { '@type': 'Organization', name: entry.data.autor },
+};
+---
+
+<BaseLayout
+	title={`${entry.data.nombre} · Enciclopedia espiritual`}
+	description={entry.data.resumen}
+	ogType="article"
+	publishedTime={entry.data.fechaPublicacion}
+	modifiedTime={entry.data.fechaRevision}
+	author={entry.data.autor}
+	jsonLd={articleJsonLd}
+	pagefindBody={true}
+>
+	<article class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+		<Breadcrumb
+			items={[
+				{ label: 'Inicio', href: '/' },
+				{ label: 'Enciclopedia', href: '/enciclopedia/' },
+				{ label: entry.data.nombre },
+			]}
+		/>
+
+		<header>
+			<div class="flex flex-wrap items-center gap-2 text-xs">
+				<span class="font-semibold uppercase tracking-wider text-earth">
+					{TIPOS_FIGURA[entry.data.tipoFigura]}
+				</span>
+				{
+					corteInfo && entry.data.corte && (
+						<>
+							<span aria-hidden="true" class="text-border">·</span>
+							<a
+								href={`/cortes/${entry.data.corte}/`}
+								class="font-semibold text-forest underline hover:text-earth"
+							>
+								{corteInfo.nombre}
+							</a>
+						</>
+					)
+				}
+			</div>
+
+			<h1 class="mt-2 font-serif text-3xl font-bold leading-tight text-ink sm:text-4xl">
+				{entry.data.nombre}
+			</h1>
+
+			{
+				entry.data.variantesNombre.length > 0 && (
+					<p class="mt-2 text-sm text-ink-muted">
+						<strong class="font-medium text-ink">También conocida/o como:</strong>{' '}
+						{entry.data.variantesNombre.join(' · ')}
+					</p>
+				)
+			}
+
+			<p class="mt-4 text-lg leading-relaxed text-ink-muted">{entry.data.resumen}</p>
+		</header>
+
+		<EditorialMeta
+			seccion="Enciclopedia"
+			tradicion={entry.data.tradicion}
+			fuenteTipo={entry.data.fuenteTipo}
+			region={entry.data.region}
+			nivel={entry.data.nivel}
+			autor={entry.data.autor}
+			revisor={entry.data.revisor}
+			estadoEditorial={entry.data.estadoEditorial}
+			fechaPublicacion={entry.data.fechaPublicacion}
+			fechaRevision={entry.data.fechaRevision}
+		/>
+
+		{
+			entry.data.atributosSimbolos.length > 0 && (
+				<aside class="my-6 rounded-xl border border-border bg-ivory-dark/50 p-5">
+					<h2 class="font-serif text-base font-bold text-ink">
+						Atributos, símbolos y representaciones tradicionales
+					</h2>
+					<ul class="mt-2.5 flex flex-wrap gap-2">
+						{entry.data.atributosSimbolos.map((attr) => (
+							<li class="rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-ink">
+								{attr}
+							</li>
+						))}
+					</ul>
+				</aside>
+			)
+		}
+
+		<div class="prose-editorial mt-8">
+			<Content />
+		</div>
+
+		<AdSlot slotId="end-article" />
+
+		<SourcesList fuentes={entry.data.fuentes} />
+
+		<RelatedContent items={related} />
+	</article>
+</BaseLayout>

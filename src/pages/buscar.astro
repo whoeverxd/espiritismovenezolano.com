@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SearchWidget from '../components/SearchWidget.astro';
+import { SECCIONES_PORTAL } from '../lib/taxonomy';
+---
+
+<BaseLayout
+	title="Buscador global"
+	description="Busca entidades, cortes, rituales, plantas, historia, oraciones y términos del glosario en EspiritismoVenezolano.com."
+>
+	<div class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+		<Breadcrumb items={[{ label: 'Inicio', href: '/' }, { label: 'Buscador' }]} />
+
+		<header class="mb-8">
+			<h1 class="font-serif text-3xl font-bold text-ink sm:text-4xl">Buscador global</h1>
+			<p class="mt-2 text-base text-ink-muted">
+				Consulta por nombre, término, entidad, corte, planta o práctica. Puedes refinar los
+				resultados usando los filtros por sección, tradición, tipo de fuente y nivel.
+			</p>
+		</header>
+
+		<div class="rounded-2xl border border-border bg-surface p-5 shadow-xs sm:p-7">
+			<SearchWidget
+				id="buscador-global"
+				placeholder="Escribe un nombre, planta, práctica o término..."
+			/>
+		</div>
+
+		<section class="mt-10" aria-labelledby="accesos-directos">
+			<h2 id="accesos-directos" class="font-serif text-xl font-bold text-ink">
+				O explora directamente por sección
+			</h2>
+			<div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+				{
+					SECCIONES_PORTAL.map((sec) => (
+						<a
+							href={`${sec.href}/`}
+							class="rounded-xl border border-border bg-surface p-4 transition-colors hover:border-forest"
+						>
+							<span class="block font-serif text-base font-bold text-ink">{sec.title}</span>
+							<span class="mt-1 block text-xs text-ink-muted">{sec.description}</span>
+						</a>
+					))
+				}
+			</div>
+		</section>
+	</div>
+</BaseLayout>

@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import EntryCard from '../../components/EntryCard.astro';
+
+const items = (await getCollection('herbolario')).sort((a, b) =>
+	a.data.nombreComun.localeCompare(b.data.nombreComun, 'es')
+);
+---
+
+<BaseLayout
+	title="Herbolario y elementos"
+	description="Plantas tradicionales, nombres regionales, elementos rituales, usos culturales atribuidos y advertencias de seguridad documentadas."
+>
+	<div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+		<Breadcrumb items={[{ label: 'Inicio', href: '/' }, { label: 'Herbolario y elementos' }]} />
+
+		<header class="max-w-3xl">
+			<p class="text-xs font-semibold uppercase tracking-widest text-forest">Herbolario</p>
+			<h1 class="mt-2 font-serif text-3xl font-bold text-ink sm:text-4xl">
+				Herbolario y elementos rituales
+			</h1>
+			<p class="mt-3 text-base leading-relaxed text-ink-muted">
+				Fichas de plantas y elementos presentes en la tradición espiritual venezolana. Incluimos
+				nombres regionales, usos atribuidos según las fuentes y advertencias de toxicidad o
+				irritación. No formulamos recomendaciones médicas.
+			</p>
+		</header>
+
+		<div class="mt-6 rounded-xl border border-warning-border bg-warning-bg px-4 py-3 text-xs text-warning-text">
+			<strong>Nota importante de seguridad:</strong> Muchas plantas de uso simbólico o externo
+			pueden ser tóxicas si se ingieren o causar reacciones en la piel, durante el embarazo o en
+			mascotas. Revise siempre el bloque de advertencias en cada ficha.
+		</div>
+
+		<div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+			{
+				items.map((entry) => (
+					<EntryCard
+						href={`/herbolario/${entry.id}/`}
+						titulo={entry.data.nombreComun}
+						resumen={entry.data.resumen}
+						tradicion={entry.data.tradicion}
+						fuenteTipo={entry.data.fuenteTipo}
+						badge={entry.data.tipoElemento === 'planta' ? 'Planta' : 'Elemento ritual'}
+						metaExtra={
+							entry.data.botanicaVerificada && entry.data.nombreBotanico
+								? entry.data.nombreBotanico
+								: undefined
+						}
+						fechaRevision={entry.data.fechaRevision}
+					/>
+				))
+			}
+		</div>
+	</div>
+</BaseLayout>

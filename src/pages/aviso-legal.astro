@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+	title="Aviso legal"
+	description="Condiciones de uso, descargo de responsabilidad cultural y médica, y derechos de propiedad intelectual de EspiritismoVenezolano.com."
+>
+	<article class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+		<Breadcrumb items={[{ label: 'Inicio', href: '/' }, { label: 'Aviso legal' }]} />
+
+		<h1 class="font-serif text-3xl font-bold text-ink sm:text-4xl">Aviso legal</h1>
+
+		<div class="prose-editorial mt-6">
+			<p>
+				El acceso y uso del sitio web <strong>espiritismovenezolano.com</strong> implica la
+				aceptación de las condiciones descritas en este aviso legal.
+			</p>
+
+			<h2>Finalidad informativa y cultural</h2>
+			<p>
+				Los contenidos publicados en este portal tienen un propósito exclusivamente documental,
+				educativo, histórico y cultural. Describen creencias, prácticas tradicionales, relatos orales
+				y estudios sobre el espiritismo venezolano y tradiciones afines.
+			</p>
+
+			<h2>Descargo de responsabilidad médica, psicológica y legal</h2>
+			<ul>
+				<li>
+					Ningún artículo, ficha de herbolario o descripción práctica sustituye el diagnóstico,
+					consejo o tratamiento de médicos, farmacéuticos, psicólogos u otros profesionales
+					calificados.
+				</li>
+				<li>
+					El uso de plantas, sustancias, velas, inciensos, fuego, alcohol o cualquier material
+					mencionado con fines históricos o tradicionales es responsabilidad exclusiva del lector.
+				</li>
+				<li>
+					Este portal no garantiza ni promete resultados espirituales, curativos, amorosos ni
+					económicos.
+				</li>
+			</ul>
+
+			<h2>Propiedad intelectual y citas</h2>
+			<p>
+				Los textos originales, estructura editorial y diseño de EspiritismoVenezolano.com están
+				protegidos por las leyes aplicables de propiedad intelectual. Las obras, estudios e
+				investigaciones citadas pertenecen a sus respectivos autores y se mencionan con fines
+				documentales y de referencia.
+			</p>
+
+			<h2>Enlaces externos y publicidad</h2>
+			<p>
+				Este sitio puede contener enlaces a fuentes bibliográficas o recursos de terceros, así como
+				espacios publicitarios claramente identificados. EspiritismoVenezolano.com no controla ni se
+				hace responsable del contenido o prácticas de sitios externos.
+			</p>
+		</div>
+	</article>
+</BaseLayout>

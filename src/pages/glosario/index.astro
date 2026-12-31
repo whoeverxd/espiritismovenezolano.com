@@ -1,0 +1,120 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { TIPOS_FUENTE, TRADICIONES, formatDateES } from '../../lib/taxonomy';
+
+const entries = (await getCollection('glosario')).sort((a, b) =>
+	a.data.termino.localeCompare(b.data.termino, 'es')
+);
+
+const renderedEntries = await Promise.all(
+	entries.map(async (entry) => ({
+		entry,
+		rendered: await render(entry),
+	}))
+);
+
+const glossaryJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'DefinedTermSet',
+	name: 'Glosario de Espiritismo Venezolano',
+	inLanguage: 'es',
+	hasDefinedTerm: entries.map((e) => ({
+		'@type': 'DefinedTerm',
+		name: e.data.termino,
+		description: e.data.definicionCorta,
+	})),
+};
+---
+
+<BaseLayout
+	title="Glosario"
+	description="Glosario ordenado de conceptos, términos rituales, figuras y vocabulario del espiritismo venezolano y tradiciones espirituales."
+	jsonLd={glossaryJsonLd}
+	pagefindBody={true}
+>
+	<div class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+		<Breadcrumb
+			items={[
+				{ label: 'Inicio', href: '/' },
+				{ label: 'Aprendizaje', href: '/aprendizaje/' },
+				{ label: 'Glosario' },
+			]}
+		/>
+
+		<header>
+			<p class="text-xs font-semibold uppercase tracking-widest text-forest">Vocabulario</p>
+			<h1 class="mt-2 font-serif text-3xl font-bold text-ink sm:text-4xl">
+				Glosario de términos
+			</h1>
+			<p class="mt-3 text-base leading-relaxed text-ink-muted">
+				Definiciones breves y contextualizadas de vocabulario habitual en el espiritismo venezolano
+				y tradiciones afines. Las acepciones pueden variar según la región o casa espiritual.
+			</p>
+		</header>
+
+		<div class="mt-6">
+			<label for="filtro-glosario" class="sr-only">Filtrar término del glosario</label>
+			<input
+				id="filtro-glosario"
+				type="search"
+				placeholder="Filtrar términos (ej. materia, banco, corte, portal, despojo)..."
+				class="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-ink placeholder:text-ink-muted focus:border-forest focus:outline-none"
+			/>
+		</div>
+
+		<div id="lista-glosario" class="mt-8 space-y-5">
+			{
+				renderedEntries.map(({ entry, rendered: { Content } }) => (
+					<article
+						id={entry.id}
+						data-search-text={`${entry.data.termino} ${entry.data.sinonimos.join(' ')} ${entry.data.definicionCorta}`.toLowerCase()}
+						class="scroll-mt-24 rounded-xl border border-border bg-surface p-6"
+					>
+						<div class="flex flex-wrap items-center justify-between gap-2">
+							<h2 class="font-serif text-2xl font-bold text-ink">{entry.data.termino}</h2>
+							<div class="flex flex-wrap gap-1.5 text-[11px]">
+								<span class="rounded-full bg-ivory-dark px-2.5 py-0.5 font-medium text-ink-muted">
+									{TRADICIONES[entry.data.tradicion].short}
+								</span>
+								<span class="rounded-full border border-border px-2.5 py-0.5 text-ink-muted">
+									{TIPOS_FUENTE[entry.data.fuenteTipo]}
+								</span>
+							</div>
+						</div>
+
+						{entry.data.sinonimos.length > 0 && (
+							<p class="mt-1 text-xs text-ink-muted">
+								<strong class="text-ink">Variantes:</strong> {entry.data.sinonimos.join(', ')}
+							</p>
+						)}
+
+						<p class="mt-3 text-base font-medium text-ink">{entry.data.definicionCorta}</p>
+
+						<div class="prose-editorial mt-3 text-sm">
+							<Content />
+						</div>
+
+						<p class="mt-4 border-t border-border/60 pt-2.5 text-[11px] text-ink-muted">
+							Revisado el {formatDateES(entry.data.fechaRevision)}
+						</p>
+					</article>
+				))
+			}
+		</div>
+	</div>
+
+	<script is:inline>
+		const input = document.getElementById('filtro-glosario');
+		const list = document.getElementById('lista-glosario');
+		input?.addEventListener('input', () => {
+			const q = input.value.trim().toLowerCase();
+			if (!list) return;
+			for (const item of Array.from(list.children)) {
+				const text = item.dataset.searchText || '';
+				item.classList.toggle('hidden', q !== '' && !text.includes(q));
+			}
+		});
+	</script>
+</BaseLayout>

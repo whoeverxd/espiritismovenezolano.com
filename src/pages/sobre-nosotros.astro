@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+	title="Sobre nosotros"
+	description="Conoce el propósito, visión y enfoque documental de EspiritismoVenezolano.com."
+>
+	<article class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+		<Breadcrumb items={[{ label: 'Inicio', href: '/' }, { label: 'Sobre nosotros' }]} />
+
+		<h1 class="font-serif text-3xl font-bold text-ink sm:text-4xl">
+			Sobre EspiritismoVenezolano.com
+		</h1>
+
+		<div class="prose-editorial mt-6">
+			<p>
+				<strong>EspiritismoVenezolano.com</strong> es una biblioteca digital y enciclopedia de
+				consulta dedicada a organizar, documentar y hacer accesible el conocimiento en torno al
+				espiritismo venezolano —con punto de partida en la tradición marialioncera— y, de manera
+				progresiva, otras tradiciones espirituales y expresiones culturales vinculadas.
+			</p>
+
+			<h2>Por qué existe este portal</h2>
+			<p>
+				Gran parte de la memoria, el vocabulario, las figuras históricas, las prácticas y los
+				relatos asociados al espiritismo venezolano se encuentran dispersos entre videos sueltos,
+				redes sociales, foros antiguos y bibliografía difícil de localizar. Nuestro objetivo es
+				ofrecer una referencia ordenada, clara y fácil de consultar desde cualquier dispositivo.
+			</p>
+
+			<h2>A quién sirve</h2>
+			<ul>
+				<li>
+					<strong>Practicantes:</strong> que buscan consultar referencias, variantes tradicionales y
+					terminología de manera ordenada.
+				</li>
+				<li>
+					<strong>Personas en aprendizaje:</strong> que desean guías introductorias, glosarios y
+					comparativas claras entre corrientes.
+				</li>
+				<li>
+					<strong>Investigadores, estudiantes y público general:</strong> interesados en la
+					historia, antropología, mitología y religiosidad popular venezolana.
+				</li>
+			</ul>
+
+			<h2>Independencia y transparencia</h2>
+			<p>
+				El portal tiene carácter estrictamente documental, informativo y cultural. No pertenecemos ni
+				representamos de manera exclusiva a un portal, templo o linaje específico, y distinguimos
+				siempre el contenido editorial de cualquier anuncio o espacio comercial futuro.
+			</p>
+
+			<p>
+				Puedes leer más sobre cómo trabajamos en nuestros{' '}
+				<a href="/principios-editoriales/">Principios editoriales y fuentes</a> o escribirnos desde
+				la página de <a href="/contacto/">Contacto y correcciones</a>.
+			</p>
+		</div>
+	</article>
+</BaseLayout>

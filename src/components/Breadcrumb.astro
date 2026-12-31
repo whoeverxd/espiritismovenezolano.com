@@ -1,0 +1,50 @@
+---
+export interface BreadcrumbItem {
+	label: string;
+	href?: string;
+}
+
+interface Props {
+	items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://espiritismovenezolano.com';
+
+const breadcrumbJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'BreadcrumbList',
+	itemListElement: items.map((item, index) => ({
+		'@type': 'ListItem',
+		position: index + 1,
+		name: item.label,
+		...(item.href ? { item: new URL(item.href, siteUrl).toString() } : {}),
+	})),
+};
+---
+
+<nav aria-label="Ruta de navegación" class="mb-6 text-xs text-ink-muted">
+	<ol class="flex flex-wrap items-center gap-1.5">
+		{
+			items.map((item, index) => (
+				<li class="flex items-center gap-1.5">
+					{index > 0 && (
+						<span aria-hidden="true" class="text-border">
+							/
+						</span>
+					)}
+					{item.href ? (
+						<a href={item.href} class="hover:text-forest hover:underline">
+							{item.label}
+						</a>
+					) : (
+						<span class="font-medium text-ink" aria-current="page">
+							{item.label}
+						</span>
+					)}
+				</li>
+			))
+		}
+	</ol>
+	<script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
+</nav>

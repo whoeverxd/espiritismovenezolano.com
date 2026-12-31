@@ -1,56 +1,293 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EntryCard from '../components/EntryCard.astro';
+import { getAllEditorialEntries } from '../lib/relations';
+import { CORTES, SECCIONES_PORTAL, TRADICIONES } from '../lib/taxonomy';
+
+const allEntries = await getAllEditorialEntries();
+const glosario = await getCollection('glosario');
+
+const destacados = allEntries.filter((item) => item.destacado).slice(0, 6);
+const recientes = allEntries.slice(0, 6);
+
+const countsBySection: Record<string, number> = {};
+for (const entry of allEntries) {
+	countsBySection[entry.seccionSlug] = (countsBySection[entry.seccionSlug] ?? 0) + 1;
+}
 ---
 
-<Layout title="Espiritismo Venezolano | espiritismovenezolano.com">
-	<main class="container">
-		<header class="hero">
-			<p class="eyebrow">espiritismovenezolano.com</p>
-			<h1>Espiritismo Venezolano</h1>
-			<p class="lead">
-				Sitio en construcción con Astro. Base lista para desarrollar contenidos sobre la historia,
-				tradiciones y cultura del espiritismo venezolano.
-			</p>
-		</header>
-	</main>
-</Layout>
+<BaseLayout
+	title="Espiritismo Venezolano · Enciclopedia y biblioteca digital"
+	description="Portal de consulta dedicado a organizar y documentar el conocimiento sobre el espiritismo venezolano, sus cortes, entidades, prácticas, herbolario, historia y tradiciones."
+>
+	<!-- Hero + Buscador -->
+	<section class="border-b border-border bg-gradient-to-b from-ivory-dark/80 to-ivory">
+		<div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+			<div class="max-w-3xl">
+				<p class="text-xs font-semibold uppercase tracking-widest text-earth">
+					Biblioteca digital · Conocimiento, historia y consulta
+				</p>
+				<h1 class="mt-3 font-serif text-4xl font-bold leading-tight text-ink sm:text-5xl">
+					Espiritismo Venezolano
+				</h1>
+				<p class="mt-4 text-lg leading-relaxed text-ink-muted">
+					Un portal de referencia para consultar de forma ordenada y respetuosa la historia,
+					entidades, cortes, prácticas tradicionales, herbolario y glosario del espiritismo
+					venezolano y tradiciones afines.
+				</p>
+			</div>
 
-<style>
-	.container {
-		min-height: 100vh;
-		display: grid;
-		place-items: center;
-		padding: 2rem;
+			<form
+				action="/buscar/"
+				method="get"
+				role="search"
+				class="mt-8 flex max-w-2xl flex-col gap-2.5 sm:flex-row"
+			>
+				<label for="busqueda-inicio" class="sr-only">Buscar en Espiritismo Venezolano</label>
+				<input
+					id="busqueda-inicio"
+					type="search"
+					name="q"
+					placeholder="Buscar: María Lionza, Sorte, tabaco, ruda, Corte India, glosario..."
+					class="w-full rounded-xl border border-border bg-surface px-4 py-3.5 text-sm text-ink shadow-xs placeholder:text-ink-muted focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/20"
+				/>
+				<button
+					type="submit"
+					class="shrink-0 rounded-xl bg-forest px-6 py-3.5 text-sm font-semibold text-ivory transition-colors hover:bg-forest-dark"
+				>
+					Buscar en el portal
+				</button>
+			</form>
+
+			<div class="mt-5 flex flex-wrap items-center gap-2 text-xs text-ink-muted">
+				<span class="font-medium text-ink">Consultas frecuentes:</span>
+				<a
+					href="/enciclopedia/maria-lionza/"
+					class="rounded-full border border-border bg-surface px-3 py-1 hover:border-forest hover:text-forest"
+				>
+					María Lionza
+				</a>
+				<a
+					href="/historia/montana-de-sorte/"
+					class="rounded-full border border-border bg-surface px-3 py-1 hover:border-forest hover:text-forest"
+				>
+					Montaña de Sorte
+				</a>
+				<a
+					href="/cortes/"
+					class="rounded-full border border-border bg-surface px-3 py-1 hover:border-forest hover:text-forest"
+				>
+					Cortes espirituales
+				</a>
+				<a
+					href="/biblioteca/lectura-del-tabaco/"
+					class="rounded-full border border-border bg-surface px-3 py-1 hover:border-forest hover:text-forest"
+				>
+					Tabaco
+				</a>
+				<a
+					href="/glosario/"
+					class="rounded-full border border-border bg-surface px-3 py-1 hover:border-forest hover:text-forest"
+				>
+					Glosario ({glosario.length})
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- Secciones principales -->
+	<section class="mx-auto max-w-6xl px-4 py-14 sm:px-6" aria-labelledby="secciones-titulo">
+		<div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+			<div>
+				<h2 id="secciones-titulo" class="font-serif text-2xl font-bold text-ink sm:text-3xl">
+					Explora la biblioteca por sección
+				</h2>
+				<p class="mt-1 text-sm text-ink-muted">
+					Contenido estructurado en fichas consistentes con fuentes, contexto cultural y enlaces
+					cruzados.
+				</p>
+			</div>
+			<a href="/cortes/" class="text-sm font-semibold text-forest hover:text-earth hover:underline">
+				Ver todas las cortes ({Object.keys(CORTES).length}) →
+			</a>
+		</div>
+
+		<div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+			{
+				SECCIONES_PORTAL.map((sec) => (
+					<a
+						href={`${sec.href}/`}
+						class="group flex flex-col justify-between rounded-xl border border-border bg-surface p-6 transition-all hover:border-forest hover:shadow-sm"
+					>
+						<div>
+							<div class="flex items-center justify-between gap-2">
+								<h3 class="font-serif text-xl font-bold text-ink group-hover:text-forest">
+									{sec.title}
+								</h3>
+								<span class="rounded-full bg-ivory-dark px-2.5 py-0.5 text-xs font-medium text-ink-muted">
+									{countsBySection[sec.slug] ?? 0}{' '}
+									{(countsBySection[sec.slug] ?? 0) === 1 ? 'ficha' : 'fichas'}
+								</span>
+							</div>
+							<p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{sec.description}</p>
+						</div>
+						<span class="mt-5 text-xs font-semibold text-earth group-hover:underline">
+							Entrar a {sec.short.toLowerCase()} →
+						</span>
+					</a>
+				))
+			}
+		</div>
+	</section>
+
+	<!-- Fichas destacadas -->
+	{
+		destacados.length > 0 && (
+			<section
+				class="border-y border-border bg-ivory-dark/45 py-14"
+				aria-labelledby="destacados-titulo"
+			>
+				<div class="mx-auto max-w-6xl px-4 sm:px-6">
+					<div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+						<div>
+							<h2 id="destacados-titulo" class="font-serif text-2xl font-bold text-ink sm:text-3xl">
+								Lecturas esenciales para comenzar
+							</h2>
+							<p class="mt-1 text-sm text-ink-muted">
+								Fichas fundamentales para comprender las bases, figuras y contextos del portal.
+							</p>
+						</div>
+						<a
+							href="/aprendizaje/"
+							class="text-sm font-semibold text-forest hover:text-earth hover:underline"
+						>
+							Ir a guías de aprendizaje →
+						</a>
+					</div>
+
+					<div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+						{destacados.map((item) => (
+							<EntryCard
+								href={item.href}
+								titulo={item.titulo}
+								resumen={item.resumen}
+								tradicion={item.tradicion}
+								fuenteTipo={item.fuenteTipo}
+								badge={item.seccion}
+								fechaRevision={item.fechaRevision}
+							/>
+						))}
+					</div>
+				</div>
+			</section>
+		)
 	}
 
-	.hero {
-		max-width: 42rem;
-		padding: 3rem 2.5rem;
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: 1rem;
-		box-shadow: 0 10px 30px rgba(31, 29, 26, 0.06);
-		text-align: center;
-	}
+	<!-- Principios editoriales y rigor -->
+	<section class="mx-auto max-w-6xl px-4 py-14 sm:px-6" aria-labelledby="rigor-titulo">
+		<div class="rounded-2xl border border-border bg-surface p-6 sm:p-10">
+			<div class="grid gap-8 lg:grid-cols-3">
+				<div class="lg:col-span-1">
+					<p class="text-xs font-semibold uppercase tracking-widest text-forest">
+						Enfoque editorial
+					</p>
+					<h2 id="rigor-titulo" class="mt-2 font-serif text-2xl font-bold text-ink">
+						Respeto, contexto y distinción de fuentes
+					</h2>
+					<p class="mt-3 text-sm leading-relaxed text-ink-muted">
+						No presentamos una casa o linaje como verdad única. Documentamos variantes y
+						separamos claramente la tradición oral de los registros históricos.
+					</p>
+					<a
+						href="/principios-editoriales/"
+						class="mt-4 inline-block text-sm font-semibold text-forest underline hover:text-earth"
+					>
+						Leer nuestros principios editoriales →
+					</a>
+				</div>
 
-	.eyebrow {
-		margin: 0 0 0.75rem;
-		font-size: 0.875rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--color-accent);
-	}
+				<div class="grid gap-5 sm:grid-cols-2 lg:col-span-2">
+					<div class="rounded-xl bg-ivory p-4">
+						<h3 class="font-serif text-base font-bold text-ink">Fuentes explícitas</h3>
+						<p class="mt-1.5 text-xs leading-relaxed text-ink-muted">
+							Cada ficha indica si proviene de investigación académica, archivos, bibliografía,
+							testimonios o tradición oral, junto con su fecha de revisión.
+						</p>
+					</div>
+					<div class="rounded-xl bg-ivory p-4">
+						<h3 class="font-serif text-base font-bold text-ink">Variantes regionales</h3>
+						<p class="mt-1.5 text-xs leading-relaxed text-ink-muted">
+							Reconocemos que las prácticas cambian entre portales, casas y regiones; evitamos
+							fórmulas cerradas o inventadas.
+						</p>
+					</div>
+					<div class="rounded-xl bg-ivory p-4">
+						<h3 class="font-serif text-base font-bold text-ink">Seguridad y salud</h3>
+						<p class="mt-1.5 text-xs leading-relaxed text-ink-muted">
+							Incluimos advertencias claras sobre plantas tóxicas, fuego, humo e irritantes, sin
+							prometer curaciones ni sustituir atención médica.
+						</p>
+					</div>
+					<div class="rounded-xl bg-ivory p-4">
+						<h3 class="font-serif text-base font-bold text-ink">Arquitectura abierta</h3>
+						<p class="mt-1.5 text-xs leading-relaxed text-ink-muted">
+							Partimos del espiritismo venezolano y conectamos progresivamente con otras
+							corrientes, mitologías y devociones culturales.
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
 
-	h1 {
-		margin: 0 0 1rem;
-		font-size: clamp(2rem, 4vw, 3rem);
-		line-height: 1.15;
-	}
+	<!-- Tradiciones + Recientes -->
+	<section class="mx-auto max-w-6xl px-4 pb-6 sm:px-6" aria-labelledby="recientes-titulo">
+		<div class="grid gap-10 lg:grid-cols-3">
+			<div class="lg:col-span-2">
+				<h2 id="recientes-titulo" class="font-serif text-2xl font-bold text-ink">
+					Actualizaciones recientes
+				</h2>
+				<div class="mt-5 grid gap-4 sm:grid-cols-2">
+					{
+						recientes.map((item) => (
+							<EntryCard
+								href={item.href}
+								titulo={item.titulo}
+								resumen={item.resumen}
+								tradicion={item.tradicion}
+								fuenteTipo={item.fuenteTipo}
+								badge={item.seccion}
+								fechaRevision={item.fechaRevision}
+							/>
+						))
+					}
+				</div>
+			</div>
 
-	.lead {
-		margin: 0;
-		font-size: 1.125rem;
-		color: var(--color-muted);
-	}
-</style>
+			<aside class="rounded-xl border border-border bg-surface p-6">
+				<h2 class="font-serif text-xl font-bold text-ink">Explorar por tradición</h2>
+				<p class="mt-1.5 text-xs text-ink-muted">
+					Clasificación taxonómica preparada para integrar corrientes históricas y comparadas.
+				</p>
+				<ul class="mt-4 space-y-2.5">
+					{
+						Object.entries(TRADICIONES).map(([slug, info]) => (
+							<li>
+								<a
+									href={`/tradiciones/${slug}/`}
+									class="block rounded-lg border border-border/70 bg-ivory/60 px-3.5 py-2.5 transition-colors hover:border-forest hover:bg-ivory"
+								>
+									<span class="block text-sm font-semibold text-ink">{info.label}</span>
+									<span class="mt-0.5 block line-clamp-2 text-xs text-ink-muted">
+										{info.description}
+									</span>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</aside>
+		</div>
+	</section>
+</BaseLayout>

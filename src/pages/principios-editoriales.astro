@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+	title="Principios editoriales y fuentes"
+	description="Criterios de rigor, respeto, atribución de fuentes, manejo de variantes y seguridad que rigen todo el contenido de EspiritismoVenezolano.com."
+>
+	<article class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+		<Breadcrumb
+			items={[{ label: 'Inicio', href: '/' }, { label: 'Principios editoriales y fuentes' }]}
+		/>
+
+		<h1 class="font-serif text-3xl font-bold text-ink sm:text-4xl">
+			Principios editoriales y manejo de fuentes
+		</h1>
+
+		<div class="prose-editorial mt-6">
+			<p>
+				Para construir una biblioteca fiable y útil, todas las fichas y artículos de{' '}
+				<strong>EspiritismoVenezolano.com</strong> se rigen por las siguientes normas editoriales:
+			</p>
+
+			<h2>1. Respeto a las tradiciones y practicantes</h2>
+			<p>
+				Abordamos las creencias, prácticas y devociones con lenguaje claro, sobrio y respetuoso.
+				Evitamos tanto el sensacionalismo como la descalificación o ridiculización de cualquier
+				tradición espiritual.
+			</p>
+
+			<h2>2. Distinción explícita entre tipos de fuentes</h2>
+			<p>
+				Cada ficha indica de forma visible su procedencia principal: investigación académica,
+				bibliografía, archivos históricos, testimonios documentados o tradición oral. Nunca
+				presentamos un relato oral o una interpretación particular como hecho histórico comprobado, ni
+				viceversa.
+			</p>
+
+			<h2>3. Reconocimiento de variantes</h2>
+			<p>
+				En el espiritismo venezolano no existe una única autoridad centralizada. Las costumbres,
+				oraciones, nombres de cortes y formas de trabajo varían según la casa, el maestro, el portal
+				o la región. Documentamos esas diferencias sin presentar una versión particular como verdad
+				universal.
+			</p>
+
+			<h2>4. Cero contenido inventado</h2>
+			<p>
+				No inventamos rituales, oraciones, nombres botánicos, atribuciones ni citas bibliográficas
+				para completar fichas. Cuando un dato está en proceso de verificación o falta una fuente
+				primaria, se indica de forma transparente.
+			</p>
+
+			<h2>5. Salud, seguridad y responsabilidad</h2>
+			<ul>
+				<li>
+					No prometemos resultados sobrenaturales, curaciones, protección garantizada ni beneficios
+					económicos.
+				</li>
+				<li>
+					No presentamos plantas, baños ni preparados como sustitutos de atención médica o
+					psicológica.
+				</li>
+				<li>
+					Todas las fichas del <a href="/herbolario/">Herbolario</a> y la{' '}
+					<a href="/biblioteca/">Biblioteca práctica</a> incluyen advertencias claras sobre
+					toxicidad, ingestión, irritación cutánea, embarazo, mascotas, fuego, humo o alcohol cuando
+					aplica.
+				</li>
+			</ul>
+
+			<h2>6. Revisión continua y correcciones</h2>
+			<p>
+				Cada ficha muestra su fecha de publicación, fecha de última revisión y estado editorial. Si
+				encuentras un error o deseas aportar una referencia bibliográfica o variante documentada,
+				escríbenos a través de <a href="/contacto/">Contacto y correcciones</a>.
+			</p>
+		</div>
+	</article>
+</BaseLayout>

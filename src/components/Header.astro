@@ -1,0 +1,141 @@
+---
+import { SECCIONES_PORTAL } from '../lib/taxonomy';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-40 border-b border-border bg-ivory/95 backdrop-blur-sm">
+	<div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+		<a
+			href="/"
+			class="group flex items-center gap-2.5 text-ink no-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+		>
+			<span
+				aria-hidden="true"
+				class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-forest font-serif text-lg font-bold text-ivory transition-colors group-hover:bg-earth"
+			>
+				EV
+			</span>
+			<div class="leading-tight">
+				<span class="block font-serif text-base font-bold tracking-tight text-ink sm:text-lg">
+					Espiritismo Venezolano
+				</span>
+				<span class="hidden text-[11px] uppercase tracking-wider text-ink-muted sm:block">
+					Enciclopedia y biblioteca cultural
+				</span>
+			</div>
+		</a>
+
+		<nav aria-label="Navegación principal" class="hidden items-center gap-1 lg:flex">
+			{
+				SECCIONES_PORTAL.map((item) => {
+					const active = currentPath.startsWith(item.href);
+					return (
+						<a
+							href={`${item.href}/`}
+							class:list={[
+								'rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+								active
+									? 'bg-forest text-ivory'
+									: 'text-ink-muted hover:bg-ivory-dark hover:text-ink',
+							]}
+						>
+							{item.short}
+						</a>
+					);
+				})
+			}
+			<a
+				href="/glosario/"
+				class:list={[
+					'rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+					currentPath.startsWith('/glosario')
+						? 'bg-forest text-ivory'
+						: 'text-ink-muted hover:bg-ivory-dark hover:text-ink',
+				]}
+			>
+				Glosario
+			</a>
+		</nav>
+
+		<div class="flex items-center gap-2">
+			<a
+				href="/buscar/"
+				aria-label="Buscar en el portal"
+				class="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:border-forest hover:text-forest"
+			>
+				<svg
+					aria-hidden="true"
+					class="h-4 w-4 text-ink-muted"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					viewBox="0 0 24 24"
+				>
+					<circle cx="11" cy="11" r="7"></circle>
+					<path d="m20 20-3.5-3.5" stroke-linecap="round"></path>
+				</svg>
+				<span class="hidden sm:inline">Buscar</span>
+			</a>
+
+			<details class="relative lg:hidden">
+				<summary
+					aria-label="Abrir menú"
+					class="flex cursor-pointer list-none items-center justify-center rounded-lg border border-border bg-surface p-2 text-ink hover:border-forest"
+				>
+					<svg
+						aria-hidden="true"
+						class="h-5 w-5"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						viewBox="0 0 24 24"
+					>
+						<path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"></path>
+					</svg>
+				</summary>
+				<div
+					class="absolute right-0 mt-2 w-64 rounded-xl border border-border bg-surface p-3 shadow-lg"
+				>
+					<nav aria-label="Menú móvil" class="flex flex-col gap-1">
+						{
+							SECCIONES_PORTAL.map((item) => (
+								<a
+									href={`${item.href}/`}
+									class="rounded-md px-3 py-2 text-sm font-medium text-ink hover:bg-ivory-dark"
+								>
+									{item.title}
+								</a>
+							))
+						}
+						<a
+							href="/cortes/"
+							class="rounded-md px-3 py-2 text-sm font-medium text-ink hover:bg-ivory-dark"
+						>
+							Cortes espirituales
+						</a>
+						<a
+							href="/glosario/"
+							class="rounded-md px-3 py-2 text-sm font-medium text-ink hover:bg-ivory-dark"
+						>
+							Glosario
+						</a>
+						<hr class="my-1.5 border-border" />
+						<a
+							href="/principios-editoriales/"
+							class="rounded-md px-3 py-1.5 text-xs text-ink-muted hover:bg-ivory-dark"
+						>
+							Principios editoriales
+						</a>
+						<a
+							href="/sobre-nosotros/"
+							class="rounded-md px-3 py-1.5 text-xs text-ink-muted hover:bg-ivory-dark"
+						>
+							Sobre el portal
+						</a>
+					</nav>
+				</div>
+			</details>
+		</div>
+	</div>
+</header>
