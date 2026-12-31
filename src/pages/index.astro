@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Espiritismo Venezolano | espiritismovenezolano.com">
+	<main class="container">
+		<header class="hero">
+			<p class="eyebrow">espiritismovenezolano.com</p>
+			<h1>Espiritismo Venezolano</h1>
+			<p class="lead">
+				Sitio en construcción con Astro. Base lista para desarrollar contenidos sobre la historia,
+				tradiciones y cultura del espiritismo venezolano.
+			</p>
+		</header>
+	</main>
+</Layout>
+
+<style>
+	.container {
+		min-height: 100vh;
+		display: grid;
+		place-items: center;
+		padding: 2rem;
+	}
+
+	.hero {
+		max-width: 42rem;
+		padding: 3rem 2.5rem;
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		border-radius: 1rem;
+		box-shadow: 0 10px 30px rgba(31, 29, 26, 0.06);
+		text-align: center;
+	}
+
+	.eyebrow {
+		margin: 0 0 0.75rem;
+		font-size: 0.875rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-accent);
+	}
+
+	h1 {
+		margin: 0 0 1rem;
+		font-size: clamp(2rem, 4vw, 3rem);
+		line-height: 1.15;
+	}
+
+	.lead {
+		margin: 0;
+		font-size: 1.125rem;
+		color: var(--color-muted);
+	}
+</style>
