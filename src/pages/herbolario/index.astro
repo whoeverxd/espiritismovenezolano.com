@@ -50,6 +50,8 @@ const items = (await getCollection('herbolario')).sort((a, b) =>
 								: undefined
 						}
 						fechaRevision={entry.data.fechaRevision}
+						imagen={entry.data.imagen}
+						imagenAlt={entry.data.imagenAlt}
 					/>
 				))
 			}

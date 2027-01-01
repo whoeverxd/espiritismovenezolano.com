@@ -118,6 +118,8 @@ const herbolario = defineCollection({
 		nombreBotanico: z.string().optional(),
 		botanicaVerificada: z.boolean().default(false),
 		tipoElemento: z.enum(['planta', 'elemento-ritual']).default('planta'),
+		imagen: z.string().optional(),
+		imagenAlt: z.string().optional(),
 		usosTradicionalesResumen: z.string(),
 		advertenciasSeguridad: z
 			.array(z.string())
