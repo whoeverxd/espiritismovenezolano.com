@@ -4,7 +4,7 @@ import { SECCIONES_PORTAL } from '../lib/taxonomy';
 
 const currentPath = Astro.url.pathname;
 
-const navItems = [
+const navBeforeDropdown = [
 	SECCIONES_PORTAL[0], // Enciclopedia
 	{
 		slug: 'cortes',
@@ -12,12 +12,27 @@ const navItems = [
 		title: 'Cortes espirituales',
 		short: 'Cortes',
 	},
-	SECCIONES_PORTAL[7], // Fundamentos (14 lecturas)
+	SECCIONES_PORTAL[8], // Fundamentos (14 lecturas)
 	SECCIONES_PORTAL[1], // Biblioteca
 	SECCIONES_PORTAL[2], // Herbolario
 	SECCIONES_PORTAL[3], // Historia
-	SECCIONES_PORTAL[5], // Oraciones
-	SECCIONES_PORTAL[6], // Relatos
+];
+
+const oracionesSubmenu = [
+	{
+		href: '/oraciones',
+		title: 'Biblioteca de oraciones',
+		description: 'Plegarias tradicionales por figura y devoción',
+	},
+	{
+		href: '/conjuros',
+		title: 'Biblioteca de conjuros',
+		description: 'Limpiezas con tabaco, descruce, canalización y sanación',
+	},
+];
+
+const navAfterDropdown = [
+	SECCIONES_PORTAL[7], // Relatos
 	{
 		slug: 'glosario',
 		href: '/glosario',
@@ -26,19 +41,106 @@ const navItems = [
 	},
 ];
 
+const mobileNavItems = [
+	...navBeforeDropdown,
+	{ slug: 'oraciones', href: '/oraciones', title: 'Oraciones', short: 'Oraciones' },
+	{ slug: 'conjuros', href: '/conjuros', title: 'Conjuros', short: 'Conjuros' },
+	...navAfterDropdown,
+];
+
 const isActive = (href: string) => currentPath === `${href}/` || currentPath.startsWith(`${href}/`);
+const isOracionesGroupActive = isActive('/oraciones') || isActive('/conjuros');
 ---
 
-<header
-	class="sticky top-0 z-40 border-b border-border/85 bg-ivory/88 backdrop-blur-xl"
->
+<header class="sticky top-0 z-40 border-b border-border/85 bg-ivory/88 backdrop-blur-xl">
 	<div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-[72px] sm:px-6">
 		<BrandLogo size="md" tone="light" showTagline={false} priority={true} />
 
 		<!-- Navegación en una sola línea limpia (escritorio) -->
 		<nav aria-label="Navegación principal" class="hidden items-center gap-0.5 lg:flex">
 			{
-				navItems.map((item) => {
+				navBeforeDropdown.map((item) => {
+					const active = isActive(item.href);
+					return (
+						<a
+							href={`${item.href}/`}
+							aria-current={active ? 'page' : undefined}
+							class:list={[
+								'relative px-2.5 py-2 text-[13.5px] transition-colors duration-150 xl:px-3',
+								active
+									? 'font-semibold text-ink after:absolute after:inset-x-2.5 after:bottom-0 after:h-[2px] after:rounded-full after:bg-gold'
+									: 'font-medium text-ink-muted hover:text-ink',
+							]}
+						>
+							{item.short}
+						</a>
+					);
+				})
+			}
+
+			<!-- Dropdown editorial: Oraciones y Conjuros -->
+			<div class="group relative">
+				<a
+					href="/oraciones/"
+					aria-haspopup="true"
+					aria-current={isOracionesGroupActive ? 'page' : undefined}
+					class:list={[
+						'relative inline-flex items-center gap-1 px-2.5 py-2 text-[13.5px] transition-colors duration-150 xl:px-3',
+						isOracionesGroupActive
+							? 'font-semibold text-ink after:absolute after:inset-x-2.5 after:bottom-0 after:h-[2px] after:rounded-full after:bg-gold'
+							: 'font-medium text-ink-muted hover:text-ink',
+					]}
+				>
+					<span>Oraciones</span>
+					<svg
+						aria-hidden="true"
+						class="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						viewBox="0 0 24 24"
+					>
+						<path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"></path>
+					</svg>
+				</a>
+
+				<div
+					class="invisible absolute left-0 top-full z-50 w-72 pt-2 opacity-0 transition-[opacity,visibility] duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+				>
+					<div class="rounded-2xl border border-border bg-surface p-2 shadow-[0_18px_40px_rgba(15,29,24,0.12)]">
+						{
+							oracionesSubmenu.map((sub) => {
+								const active = isActive(sub.href);
+								return (
+									<a
+										href={`${sub.href}/`}
+										aria-current={active ? 'page' : undefined}
+										class:list={[
+											'block rounded-xl px-3.5 py-2.5 transition-colors duration-150',
+											active ? 'bg-ivory-dark' : 'hover:bg-ivory',
+										]}
+									>
+										<span
+											class:list={[
+												'block font-serif text-base font-bold',
+												active ? 'text-forest-dark' : 'text-ink',
+											]}
+										>
+											{sub.title}
+										</span>
+										<span class="mt-0.5 block text-xs leading-snug text-ink-muted">
+											{sub.description}
+										</span>
+									</a>
+								);
+							})
+						}
+					</div>
+				</div>
+			</div>
+
+			{
+				navAfterDropdown.map((item) => {
 					const active = isActive(item.href);
 					return (
 						<a
@@ -127,7 +229,7 @@ const isActive = (href: string) => currentPath === `${href}/` || currentPath.sta
 								id="mobile-search"
 								type="search"
 								name="q"
-								placeholder="Buscar entidades, cortes, relatos..."
+								placeholder="Buscar entidades, conjuros, relatos..."
 								class="w-full rounded-xl border border-border bg-surface py-2 pl-9 pr-3 text-sm text-ink placeholder:text-ink-muted focus:border-forest focus:outline-none"
 							/>
 						</form>
@@ -135,7 +237,7 @@ const isActive = (href: string) => currentPath === `${href}/` || currentPath.sta
 
 					<nav aria-label="Menú móvil" class="grid grid-cols-2 gap-1 p-2.5">
 						{
-							navItems.map((item) => {
+							mobileNavItems.map((item) => {
 								const active = isActive(item.href);
 								return (
 									<a

@@ -6,11 +6,13 @@ import type { SEOProps } from '../components/SEO.astro';
 interface Props extends SEOProps {
 	pagefindBody?: boolean;
 	showTopLeaderboard?: boolean;
+	showSidebarAd?: boolean;
 }
 
 const {
 	pagefindBody = true,
 	showTopLeaderboard = false,
+	showSidebarAd = true,
 	...seoProps
 } = Astro.props;
 ---
@@ -40,7 +42,7 @@ const {
 			>
 				<slot name="sidebar" />
 
-				<AdSlot slotId="sidebar-sticky" compactMargin={true} />
+				{showSidebarAd && <AdSlot slotId="sidebar-sticky" compactMargin={true} />}
 
 				<div class="rounded-2xl border border-border bg-surface p-5">
 					<h2 class="font-serif text-xl font-bold text-ink">Seguir explorando</h2>
@@ -67,6 +69,14 @@ const {
 								class="block font-medium text-forest transition-colors duration-150 hover:text-earth hover:underline"
 							>
 								Índice de cortes espirituales →
+							</a>
+						</li>
+						<li>
+							<a
+								href="/conjuros/"
+								class="block font-medium text-forest transition-colors duration-150 hover:text-earth hover:underline"
+							>
+								Biblioteca de conjuros →
 							</a>
 						</li>
 						<li>

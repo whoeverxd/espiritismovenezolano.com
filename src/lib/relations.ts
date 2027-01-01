@@ -13,6 +13,7 @@ export interface UnifiedEntry {
 		| 'Historia'
 		| 'Aprendizaje'
 		| 'Oraciones'
+		| 'Conjuros'
 		| 'Relatos y milagros'
 		| 'Fundamentos';
 	seccionSlug:
@@ -22,6 +23,7 @@ export interface UnifiedEntry {
 		| 'historia'
 		| 'aprendizaje'
 		| 'oraciones'
+		| 'conjuros'
 		| 'relatos'
 		| 'fundamentos';
 	tradicion: TradicionSlug;
@@ -35,17 +37,27 @@ export interface UnifiedEntry {
 }
 
 export async function getAllEditorialEntries(): Promise<UnifiedEntry[]> {
-	const [entidades, practicas, herbolario, historia, aprendizaje, oraciones, relatos, fundamentos] =
-		await Promise.all([
-			getCollection('entidades'),
-			getCollection('practicas'),
-			getCollection('herbolario'),
-			getCollection('historia'),
-			getCollection('aprendizaje'),
-			getCollection('oraciones'),
-			getCollection('relatos'),
-			getCollection('fundamentos'),
-		]);
+	const [
+		entidades,
+		practicas,
+		herbolario,
+		historia,
+		aprendizaje,
+		oraciones,
+		conjuros,
+		relatos,
+		fundamentos,
+	] = await Promise.all([
+		getCollection('entidades'),
+		getCollection('practicas'),
+		getCollection('herbolario'),
+		getCollection('historia'),
+		getCollection('aprendizaje'),
+		getCollection('oraciones'),
+		getCollection('conjuros'),
+		getCollection('relatos'),
+		getCollection('fundamentos'),
+	]);
 
 	const items: UnifiedEntry[] = [
 		...entidades.map((e) => ({
@@ -124,6 +136,19 @@ export async function getAllEditorialEntries(): Promise<UnifiedEntry[]> {
 			resumen: e.data.resumen,
 			seccion: 'Oraciones' as const,
 			seccionSlug: 'oraciones' as const,
+			tradicion: e.data.tradicion,
+			fuenteTipo: e.data.fuenteTipo,
+			fechaPublicacion: e.data.fechaPublicacion,
+			fechaRevision: e.data.fechaRevision,
+			destacado: e.data.destacado,
+		})),
+		...conjuros.map((e) => ({
+			id: e.id,
+			href: `/conjuros/${e.id}/`,
+			titulo: e.data.titulo,
+			resumen: e.data.resumen,
+			seccion: 'Conjuros' as const,
+			seccionSlug: 'conjuros' as const,
 			tradicion: e.data.tradicion,
 			fuenteTipo: e.data.fuenteTipo,
 			fechaPublicacion: e.data.fechaPublicacion,

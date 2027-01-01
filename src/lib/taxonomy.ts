@@ -185,6 +185,27 @@ export const ESTADOS_EDITORIALES = {
 
 export type EstadoEditorial = keyof typeof ESTADOS_EDITORIALES;
 
+export const CATEGORIAS_CONJURO = {
+	limpieza: 'Limpieza y despojo',
+	'descruce-destrancamiento': 'Descruce y destrancamiento',
+	'canalizacion-materia': 'Canalización, materia y banco',
+	peticiones: 'Peticiones con el tabaco',
+	sanacion: 'Sanación y alivio espiritual',
+} as const;
+
+export type CategoriaConjuro = keyof typeof CATEGORIAS_CONJURO;
+
+export const CATEGORIAS_ORACION = {
+	'tradicion-venezolana': 'Tradición venezolana',
+	'proteccion-resguardo': 'Protección y resguardo',
+	'santos-arcangeles': 'Santos y arcángeles',
+	'cruz-y-devocion': 'Cruz, Cristo y Virgen',
+	'hogar-y-bendiciones': 'Hogar, camino y difuntos',
+	'salud-y-alivio': 'Oraciones curativas',
+} as const;
+
+export type CategoriaOracion = keyof typeof CATEGORIAS_ORACION;
+
 export const BLOQUES_FUNDAMENTOS = {
 	'contexto-y-planos': {
 		titulo: 'Historia, planos y vías de contacto',
@@ -263,6 +284,14 @@ export const SECCIONES_PORTAL = [
 		short: 'Oraciones',
 		description:
 			'Oraciones y plegarias clasificadas por tradición, figura o contexto, con su procedencia documentada.',
+	},
+	{
+		slug: 'conjuros',
+		href: '/conjuros',
+		title: 'Biblioteca de conjuros',
+		short: 'Conjuros',
+		description:
+			'Conjuros tradicionales clasificados por propósito: limpieza con tabaco, descruce, destrancamiento, reventamiento, canalización, materia, banco y sanación.',
 	},
 	{
 		slug: 'relatos',

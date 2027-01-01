@@ -162,9 +162,41 @@ const oraciones = defineCollection({
 	loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/oraciones' }),
 	schema: z.object({
 		titulo: z.string(),
+		categoria: z
+			.enum([
+				'tradicion-venezolana',
+				'proteccion-resguardo',
+				'santos-arcangeles',
+				'cruz-y-devocion',
+				'hogar-y-bendiciones',
+				'salud-y-alivio',
+			])
+			.default('tradicion-venezolana'),
+		coleccionLibro: z.string().optional(),
 		figuraRelacionada: z.string().optional(),
 		contexto: z.string(),
 		procedencia: z.string(),
+		notaMedica: z.boolean().default(false),
+		...baseEditorialFields,
+	}),
+});
+
+const conjuros = defineCollection({
+	loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/conjuros' }),
+	schema: z.object({
+		titulo: z.string(),
+		categoria: z.enum([
+			'limpieza',
+			'descruce-destrancamiento',
+			'canalizacion-materia',
+			'peticiones',
+			'sanacion',
+		]),
+		figuraInvocada: z.string().optional(),
+		elementos: z.array(z.string()).default([]),
+		nivel: nivelEnum.default('introductorio'),
+		contexto: z.string(),
+		precauciones: z.array(z.string()).min(1, 'Incluir al menos una precaución práctica'),
 		...baseEditorialFields,
 	}),
 });
@@ -221,6 +253,7 @@ export const collections = {
 	historia,
 	aprendizaje,
 	oraciones,
+	conjuros,
 	relatos,
 	fundamentos,
 	glosario,
