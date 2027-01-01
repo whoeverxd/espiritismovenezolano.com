@@ -5,58 +5,101 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 
 <BaseLayout
 	title="Sobre nosotros"
-	description="Conoce el propósito, visión y enfoque documental de EspiritismoVenezolano.com."
+	description="Historia personal desde el anonimato, trayectoria de más de 15 años y propósito detrás de EspiritismoVenezolano.com."
 >
-	<article class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+	<article class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
 		<Breadcrumb items={[{ label: 'Inicio', href: '/' }, { label: 'Sobre nosotros' }]} />
 
-		<h1 class="font-serif text-3xl font-bold text-ink sm:text-4xl">
-			Sobre EspiritismoVenezolano.com
-		</h1>
+		<header class="max-w-3xl">
+			<h1 class="font-serif text-4xl font-bold leading-tight text-ink sm:text-5xl">
+				Sobre EspiritismoVenezolano.com
+			</h1>
+			<p class="mt-4 text-lg leading-relaxed text-ink-muted">
+				Un proyecto nacido desde el anonimato tras más de quince años de camino espiritista, creado
+				para ofrecer conocimiento serio, puntual y verificado a quienes buscan comprender el culto
+				con criterio propio.
+			</p>
+		</header>
 
-		<div class="prose-editorial mt-6">
-			<p>
-				<strong>EspiritismoVenezolano.com</strong> es una biblioteca digital y enciclopedia de
-				consulta dedicada a organizar, documentar y hacer accesible el conocimiento en torno al
-				espiritismo venezolano —con punto de partida en la tradición marialioncera— y, de manera
-				progresiva, otras tradiciones espirituales y expresiones culturales vinculadas.
+		<!-- Carta completa del fundador -->
+		<section
+			aria-labelledby="carta-origen-titulo"
+			class="mt-10 rounded-2xl border border-border bg-surface p-7 sm:p-11"
+		>
+			<h2 id="carta-origen-titulo" class="font-serif text-2xl font-bold text-ink sm:text-3xl">
+				Una nota desde el anonimato
+			</h2>
+
+			<p class="mt-5 font-serif text-xl font-semibold italic leading-relaxed text-obsidian sm:text-2xl">
+				"El espiritismo venezolano es un culto hermoso, pero oculto. Son contados quienes realmente
+				conocen sus verdades y pocos a quienes los espíritus les dan a conocer la información que
+				es."
 			</p>
 
-			<h2>Por qué existe este portal</h2>
+			<div class="prose-editorial mt-6">
+				<p>
+					Soy un espiritista con más de quince años de trayectoria y elijo escribir desde el
+					anonimato porque este espacio existe para el conocimiento, nunca para levantar un nombre
+					propio ni un culto personal. A lo largo de estos años he visitado portales, he compartido
+					y formado hermandades, y he dedicado mucho tiempo al estudio serio y a valorar lo que los
+					hermanos espirituales me han dado entre sus bendiciones.
+				</p>
+
+				<p>
+					Ese recorrido también me llevó a vivir en carne propia el lado más dañino del entorno:
+					estafas, manipulaciones y la influencia de falsos guías terrenales, esos plataneros y
+					cuchufletosos que distorsionan la fe de quienes llegan buscando consuelo o aprendizaje.
+					Cuando el verdadero fundamento permanece oculto, la mayoría termina atrapada en el
+					fanatismo. Admito con franqueza que en algún momento pude haber caído en parte de ese
+					fanatismo, hasta que comprendí que debía apartarme de esas dinámicas y encontrar mi propio
+					camino por mis propios medios.
+				</p>
+
+				<p>
+					Abro EspiritismoVenezolano.com con el propósito de guiar a quienes apenas comienzan,
+					poniendo a su alcance información puntual, ordenada y verificada sobre los espíritus, el
+					espiritismo y la base real de conocimiento que sostiene el culto. El objetivo es ayudar a
+					cada lector a encontrar sus propios caminos y senderos, evitar malas prácticas y aprender
+					a discernir para no quedar guiado por personas inescrupulosas ni por otro tipo de
+					entidades, incluido el egregor colectivo.
+				</p>
+			</div>
+
+			<p class="mt-7 border-t border-border pt-4 text-sm text-ink-muted">
+				<span class="font-serif text-base font-bold text-ink">Un espiritista venezolano</span> ·
+				Más de 15 años de trayectoria · Desde el anonimato
+			</p>
+		</section>
+
+		<div class="prose-editorial mt-12">
+			<h2>Qué encontrarás en este archivo</h2>
 			<p>
 				Gran parte de la memoria, el vocabulario, las figuras históricas, las prácticas y los
-				relatos asociados al espiritismo venezolano se encuentran dispersos entre videos sueltos,
-				redes sociales, foros antiguos y bibliografía difícil de localizar. Nuestro objetivo es
-				ofrecer una referencia ordenada, clara y fácil de consultar desde cualquier dispositivo.
+				relatos del espiritismo venezolano circulan dispersos entre videos sueltos, redes sociales y
+				libros difíciles de conseguir. Aquí organizamos ese material en fichas revisadas, con
+				distinción clara entre investigación histórica, bibliografía, testimonios y tradición oral.
 			</p>
 
-			<h2>A quién sirve</h2>
-			<ul>
-				<li>
-					<strong>Practicantes:</strong> que buscan consultar referencias, variantes tradicionales y
-					terminología de manera ordenada.
-				</li>
-				<li>
-					<strong>Personas en aprendizaje:</strong> que desean guías introductorias, glosarios y
-					comparativas claras entre corrientes.
-				</li>
-				<li>
-					<strong>Investigadores, estudiantes y público general:</strong> interesados en la
-					historia, antropología, mitología y religiosidad popular venezolana.
-				</li>
-			</ul>
+			<h2>A quién sirve este portal</h2>
+			<p>
+				Está pensado para personas que comienzan su estudio y necesitan fundamentos claros, para
+				practicantes que desean contrastar variantes regionales o términos del glosario, y para
+				estudiantes, investigadores o lectores curiosos interesados en la religiosidad popular y la
+				historia cultural de Venezuela.
+			</p>
 
 			<h2>Independencia y transparencia</h2>
 			<p>
-				El portal tiene carácter estrictamente documental, informativo y cultural. No pertenecemos ni
-				representamos de manera exclusiva a un portal, templo o linaje específico, y distinguimos
-				siempre el contenido editorial de cualquier anuncio o espacio comercial futuro.
+				Este portal tiene carácter informativo, documental y educativo. No representa de forma
+				exclusiva a un portal, templo o linaje, no vende consultas privadas ni promete resultados
+				sobrenaturales, y mantiene separado cualquier soporte publicitario futuro del criterio
+				editorial.
 			</p>
 
 			<p>
-				Puedes leer más sobre cómo trabajamos en nuestros{' '}
-				<a href="/principios-editoriales/">Principios editoriales y fuentes</a> o escribirnos desde
-				la página de <a href="/contacto/">Contacto y correcciones</a>.
+				Puedes consultar cómo revisamos el contenido en{' '}
+				<a href="/principios-editoriales/">Principios editoriales y fuentes</a> o escribir desde{' '}
+				<a href="/contacto/">Contacto y correcciones</a>.
 			</p>
 		</div>
 	</article>

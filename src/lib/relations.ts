@@ -6,8 +6,24 @@ export interface UnifiedEntry {
 	href: string;
 	titulo: string;
 	resumen: string;
-	seccion: 'Enciclopedia' | 'Biblioteca práctica' | 'Herbolario' | 'Historia' | 'Aprendizaje' | 'Oraciones';
-	seccionSlug: 'enciclopedia' | 'biblioteca' | 'herbolario' | 'historia' | 'aprendizaje' | 'oraciones';
+	seccion:
+		| 'Enciclopedia'
+		| 'Biblioteca práctica'
+		| 'Herbolario'
+		| 'Historia'
+		| 'Aprendizaje'
+		| 'Oraciones'
+		| 'Relatos y milagros'
+		| 'Fundamentos';
+	seccionSlug:
+		| 'enciclopedia'
+		| 'biblioteca'
+		| 'herbolario'
+		| 'historia'
+		| 'aprendizaje'
+		| 'oraciones'
+		| 'relatos'
+		| 'fundamentos';
 	tradicion: TradicionSlug;
 	fuenteTipo: TipoFuente;
 	fechaPublicacion: Date;
@@ -17,14 +33,17 @@ export interface UnifiedEntry {
 }
 
 export async function getAllEditorialEntries(): Promise<UnifiedEntry[]> {
-	const [entidades, practicas, herbolario, historia, aprendizaje, oraciones] = await Promise.all([
-		getCollection('entidades'),
-		getCollection('practicas'),
-		getCollection('herbolario'),
-		getCollection('historia'),
-		getCollection('aprendizaje'),
-		getCollection('oraciones'),
-	]);
+	const [entidades, practicas, herbolario, historia, aprendizaje, oraciones, relatos, fundamentos] =
+		await Promise.all([
+			getCollection('entidades'),
+			getCollection('practicas'),
+			getCollection('herbolario'),
+			getCollection('historia'),
+			getCollection('aprendizaje'),
+			getCollection('oraciones'),
+			getCollection('relatos'),
+			getCollection('fundamentos'),
+		]);
 
 	const items: UnifiedEntry[] = [
 		...entidades.map((e) => ({
@@ -99,6 +118,32 @@ export async function getAllEditorialEntries(): Promise<UnifiedEntry[]> {
 			resumen: e.data.resumen,
 			seccion: 'Oraciones' as const,
 			seccionSlug: 'oraciones' as const,
+			tradicion: e.data.tradicion,
+			fuenteTipo: e.data.fuenteTipo,
+			fechaPublicacion: e.data.fechaPublicacion,
+			fechaRevision: e.data.fechaRevision,
+			destacado: e.data.destacado,
+		})),
+		...relatos.map((e) => ({
+			id: e.id,
+			href: `/relatos/${e.id}/`,
+			titulo: e.data.titulo,
+			resumen: e.data.resumen,
+			seccion: 'Relatos y milagros' as const,
+			seccionSlug: 'relatos' as const,
+			tradicion: e.data.tradicion,
+			fuenteTipo: e.data.fuenteTipo,
+			fechaPublicacion: e.data.fechaPublicacion,
+			fechaRevision: e.data.fechaRevision,
+			destacado: e.data.destacado,
+		})),
+		...fundamentos.map((e) => ({
+			id: e.id,
+			href: `/fundamentos/${e.id}/`,
+			titulo: e.data.titulo,
+			resumen: e.data.resumen,
+			seccion: 'Fundamentos' as const,
+			seccionSlug: 'fundamentos' as const,
 			tradicion: e.data.tradicion,
 			fuenteTipo: e.data.fuenteTipo,
 			fechaPublicacion: e.data.fechaPublicacion,

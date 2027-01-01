@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import EntryCard from '../../components/EntryCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import { CORTES, TIPOS_FIGURA, TRADICIONES } from '../../lib/taxonomy';
 
 const entidades = (await getCollection('entidades')).sort((a, b) =>
@@ -18,11 +19,10 @@ const entidades = (await getCollection('entidades')).sort((a, b) =>
 		<Breadcrumb items={[{ label: 'Inicio', href: '/' }, { label: 'Enciclopedia espiritual' }]} />
 
 		<header class="max-w-3xl">
-			<p class="text-xs font-semibold uppercase tracking-widest text-forest">Enciclopedia</p>
-			<h1 class="mt-2 font-serif text-3xl font-bold text-ink sm:text-4xl">
+			<h1 class="font-serif text-4xl font-bold leading-tight text-ink sm:text-5xl">
 				Enciclopedia espiritual
 			</h1>
-			<p class="mt-3 text-base leading-relaxed text-ink-muted">
+			<p class="mt-3.5 text-base leading-relaxed text-ink-muted">
 				Fichas de consulta sobre espíritus, entidades, personajes históricos, figuras de devoción y
 				relatos fundacionales. Cada ficha documenta variantes del nombre, contexto cultural,
 				relaciones con cortes y fuentes.
@@ -97,6 +97,8 @@ const entidades = (await getCollection('entidades')).sort((a, b) =>
 		<p id="sin-resultados" class="mt-8 hidden rounded-xl border border-border bg-surface p-6 text-center text-sm text-ink-muted">
 			No hay fichas que coincidan con los filtros seleccionados.
 		</p>
+
+		<AdSlot slotId="leaderboard" />
 	</div>
 
 	<script is:inline>

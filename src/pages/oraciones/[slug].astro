@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import EditorialMeta from '../../components/EditorialMeta.astro';
 import SourcesList from '../../components/SourcesList.astro';
@@ -18,7 +18,7 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<BaseLayout
+<EditorialLayout
 	title={`${entry.data.titulo} · Biblioteca de oraciones`}
 	description={entry.data.resumen}
 	ogType="article"
@@ -27,14 +27,13 @@ const { Content } = await render(entry);
 	author={entry.data.autor}
 	pagefindBody={true}
 >
-	<article class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-		<Breadcrumb
-			items={[
-				{ label: 'Inicio', href: '/' },
-				{ label: 'Biblioteca de oraciones', href: '/oraciones/' },
-				{ label: entry.data.titulo },
-			]}
-		/>
+	<Breadcrumb
+		items={[
+			{ label: 'Inicio', href: '/' },
+			{ label: 'Biblioteca de oraciones', href: '/oraciones/' },
+			{ label: entry.data.titulo },
+		]}
+	/>
 
 		<header>
 			<div class="flex flex-wrap items-center gap-2 text-xs">
@@ -71,6 +70,8 @@ const { Content } = await render(entry);
 			{entry.data.procedencia}
 		</div>
 
+		<AdSlot slotId="in-article" />
+
 		<div class="prose-editorial mt-8">
 			<Content />
 		</div>
@@ -78,5 +79,4 @@ const { Content } = await render(entry);
 		<AdSlot slotId="end-article" />
 
 		<SourcesList fuentes={entry.data.fuentes} />
-	</article>
-</BaseLayout>
+</EditorialLayout>

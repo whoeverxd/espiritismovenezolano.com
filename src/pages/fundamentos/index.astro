@@ -1,0 +1,139 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { BLOQUES_FUNDAMENTOS, type BloqueFundamento } from '../../lib/taxonomy';
+
+const lecturas = (await getCollection('fundamentos')).sort((a, b) => a.data.orden - b.data.orden);
+const primeraLectura = lecturas[0];
+
+const bloquesOrdenados = (Object.keys(BLOQUES_FUNDAMENTOS) as BloqueFundamento[]).map((slug) => ({
+	slug,
+	info: BLOQUES_FUNDAMENTOS[slug],
+	items: lecturas.filter((item) => item.data.bloque === slug),
+}));
+---
+
+<BaseLayout
+	title="Fundamentos y canalización · Ruta de 14 lecturas"
+	description="Recorrido ordenado de 14 lecturas encadenadas sobre historia de la mediumnidad, dimensiones, plano astral, canalización, ruido interno, entidades, discernimiento y meditación."
+>
+	<!-- Cabecera editorial -->
+	<section class="border-b border-border bg-ivory-dark/55 py-12 sm:py-16">
+		<div class="mx-auto max-w-6xl px-4 sm:px-6">
+			<Breadcrumb items={[{ label: 'Inicio', href: '/' }, { label: 'Fundamentos y canalización' }]} />
+
+			<div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+				<div class="lg:col-span-8">
+					<h1 class="font-serif text-4xl font-bold leading-[1.02] text-ink sm:text-5xl">
+						Fundamentos y canalización espiritual
+					</h1>
+					<p class="mt-4 max-w-[60ch] text-base leading-relaxed text-ink-muted sm:text-lg">
+						Una ruta progresiva de catorce lecturas encadenadas para estudiar con cabeza propia los
+						planos de conciencia, la canalización lúcida, el trabajo con la sombra, los distintos
+						tipos de entidades y el discernimiento frente al engaño.
+					</p>
+				</div>
+
+				<div class="flex flex-col items-start gap-3 lg:col-span-4 lg:items-end">
+					{
+						primeraLectura && (
+							<a
+								href={`/fundamentos/${primeraLectura.id}/`}
+								class="inline-flex items-center gap-2 rounded-full bg-obsidian px-6 py-3 text-sm font-semibold text-ivory transition-colors duration-200 hover:bg-forest"
+							>
+								<span>Comenzar por la lectura 1</span>
+								<span aria-hidden="true">→</span>
+							</a>
+						)
+					}
+					<p class="text-xs tabular-nums text-ink-muted">
+						{lecturas.length} lecturas encadenadas · Acceso libre y ordenado
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Mapa de bloques y lecturas numeradas -->
+	<div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-18">
+		<div class="space-y-16">
+			{
+				bloquesOrdenados.map((bloque, bIndex) => (
+					<section aria-labelledby={`bloque-${bloque.slug}`}>
+						<div class="grid gap-4 pb-6 lg:grid-cols-12 lg:items-end">
+							<div class="lg:col-span-5">
+								<h2
+									id={`bloque-${bloque.slug}`}
+									class="font-serif text-3xl font-bold leading-tight text-ink sm:text-4xl"
+								>
+									Parte {bIndex + 1}. {bloque.info.titulo}
+								</h2>
+							</div>
+							<p class="text-sm leading-relaxed text-ink-muted lg:col-span-7">
+								{bloque.info.descripcion}
+							</p>
+						</div>
+
+						<ol class="divide-y divide-border border-y border-border">
+							{bloque.items.map((entry) => (
+								<li>
+									<a
+										href={`/fundamentos/${entry.id}/`}
+										class="group grid items-baseline gap-3 py-6 transition-colors duration-150 hover:bg-surface sm:px-4 md:grid-cols-12 md:gap-6"
+									>
+										<div class="flex items-baseline gap-4 md:col-span-5">
+											<span class="shrink-0 font-serif text-2xl font-bold tabular-nums text-gold">
+												{String(entry.data.orden).padStart(2, '0')}
+											</span>
+											<h3 class="font-serif text-2xl font-bold leading-snug text-ink transition-colors duration-150 group-hover:text-forest">
+												{entry.data.titulo}
+											</h3>
+										</div>
+
+										<p class="text-sm leading-relaxed text-ink-muted md:col-span-5">
+											{entry.data.ideaClave}
+										</p>
+
+										<div class="flex items-center justify-between text-xs text-ink-muted md:col-span-2 md:justify-end md:gap-4">
+											<span class="tabular-nums">{entry.data.tiempoLectura}</span>
+											<span
+												aria-hidden="true"
+												class="text-sm font-semibold text-forest transition-transform duration-200 group-hover:translate-x-1"
+											>
+												→
+											</span>
+										</div>
+									</a>
+								</li>
+							))}
+						</ol>
+						{bIndex === 0 && (
+							<div class="mt-12">
+								<AdSlot slotId="leaderboard" compactMargin={true} />
+							</div>
+						)}
+					</section>
+				))
+			}
+		</div>
+
+		<!-- Nota de transparencia sobre fuentes -->
+		<aside class="mt-16 rounded-2xl border border-border bg-surface p-6 text-sm leading-relaxed text-ink-muted sm:p-8">
+			<h2 class="font-serif text-2xl font-bold text-ink">Sobre esta ruta de estudio</h2>
+			<p class="mt-2.5 max-w-[70ch]">
+				Cada capítulo ha sido redactado con texto original, enfoque crítico y lenguaje claro para
+				servir de base a quienes comienzan su estudio espiritual. La secuencia temática retoma y
+				reorganiza conceptos clásicos del espiritismo (como Allan Kardec) y del temario de estudio
+				sobre canalización espiritual de Escuela Sol Ahimsa (<a
+					href="https://www.solahimsa.org"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="font-medium text-forest underline decoration-gold/70 hover:text-earth"
+				>solahimsa.org</a>), diferenciando siempre la historia verificada de las nociones simbólicas
+				y esotéricas.
+			</p>
+		</aside>
+	</div>
+</BaseLayout>

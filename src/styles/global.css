@@ -1,23 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-	--color-ivory: #faf8f5;
-	--color-ivory-dark: #f2ece3;
+	/* Paleta extraída del emblema de las Tres Potencias */
+	--color-obsidian: #0f1d18;
+	--color-obsidian-soft: #162922;
+	--color-ivory: #f9f8f5;
+	--color-ivory-dark: #f0ede6;
 	--color-surface: #ffffff;
-	--color-ink: #1c1a17;
-	--color-ink-muted: #57524a;
-	--color-forest: #1f4b3c;
-	--color-forest-dark: #15362b;
-	--color-earth: #7c3f1d;
-	--color-earth-dark: #5f2e14;
-	--color-gold: #a67c37;
-	--color-border: #e4dccf;
-	--color-warning-bg: #fdf5eb;
-	--color-warning-border: #d99b4e;
-	--color-warning-text: #6e3d0a;
+	--color-ink: #121815;
+	--color-ink-muted: #505854;
+	--color-forest: #173b2f;
+	--color-forest-dark: #0f261e;
+	--color-earth: #8b4519;
+	--color-earth-dark: #632f0f;
+	--color-gold: #9d7226;
+	--color-gold-light: #d8ac52;
+	--color-amber: #c76b1e;
+	--color-cobalt: #1d4696;
+	--color-crimson: #a3232a;
+	--color-border: #e3ded4;
+	--color-warning-bg: #fcf6ec;
+	--color-warning-border: #d4a152;
+	--color-warning-text: #65380c;
 
-	--font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
-	--font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--font-serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+	--font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 @layer base {
@@ -27,13 +34,17 @@
 		font-family: var(--font-sans);
 		scroll-behavior: smooth;
 		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		text-rendering: optimizeLegibility;
 	}
 
 	body {
 		min-height: 100vh;
 		display: flex;
 		flex-direction: column;
-		line-height: 1.65;
+		font-size: 1rem;
+		line-height: 1.7;
+		caret-color: var(--color-gold);
 	}
 
 	h1,
@@ -42,40 +53,71 @@
 	h4 {
 		font-family: var(--font-serif);
 		color: var(--color-ink);
-		letter-spacing: -0.01em;
+		letter-spacing: -0.02em;
 	}
 
 	a {
-		text-underline-offset: 0.2em;
+		text-underline-offset: 0.22em;
+	}
+
+	::selection {
+		background-color: color-mix(in srgb, var(--color-gold-light) 32%, transparent);
+		color: var(--color-ink);
 	}
 }
 
-/* Editorial prose styling for MDX/Markdown content */
+@keyframes heroRise {
+	from {
+		opacity: 0.01;
+		transform: translateY(16px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.hero-reveal {
+	animation: heroRise 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	.hero-reveal {
+		animation: none;
+	}
+}
+
+/* Prosa editorial de alta legibilidad para fichas y crónicas */
 .prose-editorial {
 	font-size: 1.0625rem;
-	line-height: 1.8;
+	line-height: 1.82;
 	color: var(--color-ink);
+	max-width: 66ch;
 }
 
 .prose-editorial > * + * {
-	margin-top: 1.25rem;
+	margin-top: 1.35rem;
 }
 
 .prose-editorial h2 {
-	margin-top: 2.25rem;
-	margin-bottom: 0.75rem;
-	padding-bottom: 0.4rem;
+	margin-top: 2.6rem;
+	margin-bottom: 0.85rem;
+	padding-bottom: 0.5rem;
 	border-bottom: 1px solid var(--color-border);
-	font-size: 1.6rem;
-	line-height: 1.25;
+	font-size: 1.85rem;
+	line-height: 1.15;
 	font-weight: 700;
+	letter-spacing: -0.02em;
 }
 
 .prose-editorial h3 {
-	margin-top: 1.75rem;
-	margin-bottom: 0.5rem;
-	font-size: 1.25rem;
-	line-height: 1.35;
+	margin-top: 2rem;
+	margin-bottom: 0.55rem;
+	font-size: 1.4rem;
+	line-height: 1.25;
 	font-weight: 700;
 	color: var(--color-forest);
 }
@@ -94,40 +136,46 @@
 }
 
 .prose-editorial li + li {
-	margin-top: 0.45rem;
+	margin-top: 0.5rem;
 }
 
 .prose-editorial blockquote {
-	border-left: 3px solid var(--color-gold);
+	border: 1px solid var(--color-border);
 	background-color: var(--color-ivory-dark);
-	padding: 1rem 1.25rem;
-	border-radius: 0 0.5rem 0.5rem 0;
+	padding: 1.25rem 1.5rem;
+	border-radius: 0.875rem;
+	font-family: var(--font-serif);
+	font-size: 1.25rem;
+	line-height: 1.55;
 	font-style: italic;
-	color: var(--color-ink-muted);
+	color: var(--color-ink);
 }
 
 .prose-editorial a {
 	color: var(--color-forest);
 	font-weight: 500;
 	text-decoration: underline;
+	text-decoration-color: color-mix(in srgb, var(--color-gold) 65%, transparent);
 }
 
 .prose-editorial a:hover {
 	color: var(--color-earth);
+	text-decoration-color: var(--color-earth);
 }
 
 .prose-editorial table {
 	width: 100%;
 	border-collapse: collapse;
 	font-size: 0.95rem;
-	margin-top: 1.5rem;
-	margin-bottom: 1.5rem;
+	margin-top: 1.75rem;
+	margin-bottom: 1.75rem;
+	font-variant-numeric: tabular-nums;
 }
 
 .prose-editorial th,
 .prose-editorial td {
 	border: 1px solid var(--color-border);
-	padding: 0.65rem 0.85rem;
+	padding: 0.75rem 1rem;
 	text-align: left;
 	vertical-align: top;
 }
@@ -137,15 +185,15 @@
 	font-weight: 600;
 }
 
-/* Pagefind UI theme harmonization */
+/* Armonización de Pagefind UI con la paleta del logo */
 :root {
 	--pagefind-ui-scale: 0.95;
-	--pagefind-ui-primary: #1f4b3c;
-	--pagefind-ui-text: #1c1a17;
+	--pagefind-ui-primary: #173b2f;
+	--pagefind-ui-text: #121815;
 	--pagefind-ui-background: #ffffff;
-	--pagefind-ui-border: #e4dccf;
-	--pagefind-ui-tag: #f2ece3;
+	--pagefind-ui-border: #e3ded4;
+	--pagefind-ui-tag: #f0ede6;
 	--pagefind-ui-border-width: 1px;
-	--pagefind-ui-border-radius: 0.75rem;
-	--pagefind-ui-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	--pagefind-ui-border-radius: 0.875rem;
+	--pagefind-ui-font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }

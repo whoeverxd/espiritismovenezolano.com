@@ -1,0 +1,85 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import type { SEOProps } from '../components/SEO.astro';
+
+interface Props extends SEOProps {
+	pagefindBody?: boolean;
+	showTopLeaderboard?: boolean;
+}
+
+const {
+	pagefindBody = true,
+	showTopLeaderboard = false,
+	...seoProps
+} = Astro.props;
+---
+
+<BaseLayout {...seoProps} pagefindBody={pagefindBody}>
+	{
+		showTopLeaderboard && (
+			<div class="border-b border-border/70 bg-ivory-dark/30 py-3">
+				<div class="mx-auto max-w-6xl px-4 sm:px-6">
+					<AdSlot slotId="leaderboard" compactMargin={true} />
+				</div>
+			</div>
+		)
+	}
+
+	<div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+		<div class="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_316px] lg:gap-12">
+			<article class="min-w-0">
+				<slot />
+			</article>
+
+			<!-- Columna lateral editorial + Banner vertical sticky 300x600 (solo escritorio) -->
+			<aside
+				aria-label="Navegación y publicidad lateral"
+				class="hidden lg:sticky lg:top-24 lg:block lg:space-y-6"
+				data-pagefind-ignore
+			>
+				<slot name="sidebar" />
+
+				<AdSlot slotId="sidebar-sticky" compactMargin={true} />
+
+				<div class="rounded-2xl border border-border bg-surface p-5">
+					<h2 class="font-serif text-xl font-bold text-ink">Seguir explorando</h2>
+					<ul class="mt-3 space-y-2.5 text-sm">
+						<li>
+							<a
+								href="/fundamentos/"
+								class="block font-medium text-forest transition-colors duration-150 hover:text-earth hover:underline"
+							>
+								Ruta de 14 lecturas encadenadas →
+							</a>
+						</li>
+						<li>
+							<a
+								href="/relatos/"
+								class="block font-medium text-forest transition-colors duration-150 hover:text-earth hover:underline"
+							>
+								Relatos y milagros de los espíritus →
+							</a>
+						</li>
+						<li>
+							<a
+								href="/cortes/"
+								class="block font-medium text-forest transition-colors duration-150 hover:text-earth hover:underline"
+							>
+								Índice de cortes espirituales →
+							</a>
+						</li>
+						<li>
+							<a
+								href="/glosario/"
+								class="block font-medium text-forest transition-colors duration-150 hover:text-earth hover:underline"
+							>
+								Glosario de términos →
+							</a>
+						</li>
+					</ul>
+				</div>
+			</aside>
+		</div>
+	</div>
+</BaseLayout>

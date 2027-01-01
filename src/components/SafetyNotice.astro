@@ -14,15 +14,15 @@ const {
 
 <aside
 	aria-label={title}
-	class="my-8 rounded-xl border border-warning-border bg-warning-bg p-5 text-sm text-warning-text"
+	class="my-8 rounded-2xl border border-warning-border/80 bg-warning-bg p-6 text-sm text-warning-text"
 >
-	<div class="flex items-start gap-3">
+	<div class="flex items-start gap-3.5">
 		<svg
 			aria-hidden="true"
 			class="mt-0.5 h-5 w-5 shrink-0 text-earth"
 			fill="none"
 			stroke="currentColor"
-			stroke-width="2"
+			stroke-width="1.8"
 			viewBox="0 0 24 24"
 		>
 			<path
@@ -30,18 +30,17 @@ const {
 				stroke-linecap="round"
 				stroke-linejoin="round"></path>
 		</svg>
-		<div class="space-y-2.5">
-			<h2 class="font-serif text-base font-bold text-earth-dark">{title}</h2>
+		<div class="space-y-3">
+			<h2 class="font-serif text-xl font-bold text-earth-dark">{title}</h2>
 			<ul class="list-disc space-y-1.5 pl-5 leading-relaxed">
 				{items.map((item) => <li>{item}</li>)}
 			</ul>
 			{
 				showMedicalDisclaimer && (
-					<p class="border-t border-warning-border/40 pt-2.5 text-xs leading-relaxed text-warning-text/90">
-						<strong>Aviso editorial:</strong> Esta ficha tiene finalidad exclusivamente documental,
-						cultural y educativa. No constituye consejo médico, diagnóstico ni tratamiento, ni
-						garantiza resultados terapéuticos o sobrenaturales. Ante cualquier problema de salud,
-						consulte a un profesional sanitario calificado.
+					<p class="border-t border-warning-border/40 pt-3 text-xs leading-relaxed text-warning-text">
+						<strong class="font-semibold">Aviso editorial:</strong> Esta ficha tiene finalidad
+						documental, cultural y educativa. No sustituye consejo médico, diagnóstico ni
+						tratamiento. Ante cualquier problema de salud, consulta a un profesional sanitario.
 					</p>
 				)
 			}

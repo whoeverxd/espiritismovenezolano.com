@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import EditorialMeta from '../../components/EditorialMeta.astro';
 import SafetyNotice from '../../components/SafetyNotice.astro';
@@ -56,7 +56,7 @@ const articleJsonLd = {
 };
 ---
 
-<BaseLayout
+<EditorialLayout
 	title={`${entry.data.titulo} · Biblioteca práctica`}
 	description={entry.data.resumen}
 	ogType="article"
@@ -66,14 +66,13 @@ const articleJsonLd = {
 	jsonLd={articleJsonLd}
 	pagefindBody={true}
 >
-	<article class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-		<Breadcrumb
-			items={[
-				{ label: 'Inicio', href: '/' },
-				{ label: 'Biblioteca práctica', href: '/biblioteca/' },
-				{ label: entry.data.titulo },
-			]}
-		/>
+	<Breadcrumb
+		items={[
+			{ label: 'Inicio', href: '/' },
+			{ label: 'Biblioteca práctica', href: '/biblioteca/' },
+			{ label: entry.data.titulo },
+		]}
+	/>
 
 		<header>
 			<p class="text-xs font-semibold uppercase tracking-wider text-earth">
@@ -131,6 +130,8 @@ const articleJsonLd = {
 			items={entry.data.precauciones}
 		/>
 
+		<AdSlot slotId="in-article" />
+
 		<div class="prose-editorial mt-8">
 			<Content />
 		</div>
@@ -140,5 +141,4 @@ const articleJsonLd = {
 		<SourcesList fuentes={entry.data.fuentes} />
 
 		<RelatedContent items={related} />
-	</article>
-</BaseLayout>
+</EditorialLayout>

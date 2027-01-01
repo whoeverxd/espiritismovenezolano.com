@@ -20,22 +20,39 @@ const glosario = await getCollection('glosario');
 
 		<header class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
 			<div class="max-w-3xl">
-				<p class="text-xs font-semibold uppercase tracking-widest text-forest">Formación</p>
-				<h1 class="mt-2 font-serif text-3xl font-bold text-ink sm:text-4xl">
+				<h1 class="font-serif text-4xl font-bold leading-tight text-ink sm:text-5xl">
 					Aprendizaje y guías de estudio
 				</h1>
-				<p class="mt-3 text-base leading-relaxed text-ink-muted">
+				<p class="mt-3.5 text-base leading-relaxed text-ink-muted">
 					Explicaciones claras para principiantes, comparativas entre el espiritismo marialioncero,
 					el kardecismo y otras tradiciones, preguntas frecuentes y acceso al glosario del portal.
 				</p>
 			</div>
 			<a
 				href="/glosario/"
-				class="shrink-0 rounded-xl border border-forest bg-surface px-4 py-2.5 text-sm font-semibold text-forest transition-colors hover:bg-forest hover:text-ivory"
+				class="shrink-0 rounded-full border border-forest bg-surface px-5 py-2.5 text-sm font-semibold text-forest transition-colors duration-150 hover:bg-forest hover:text-ivory"
 			>
 				Abrir glosario ({glosario.length} términos) →
 			</a>
 		</header>
+
+		<div class="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl bg-obsidian p-6 text-ivory sm:flex-row sm:items-center sm:p-7">
+			<div class="max-w-2xl">
+				<h2 class="font-serif text-2xl font-bold text-ivory">
+					Ruta guiada: Fundamentos y canalización (14 lecturas encadenadas)
+				</h2>
+				<p class="mt-1.5 text-sm leading-relaxed text-[#d6d0c4]">
+					Estudia paso a paso la historia de la mediumnidad, planos, ruido interno, tipos de
+					entidades, discernimiento y meditación consciente.
+				</p>
+			</div>
+			<a
+				href="/fundamentos/"
+				class="shrink-0 rounded-full bg-gold-light px-5 py-2.5 text-sm font-semibold text-obsidian transition-colors duration-150 hover:bg-[#e4bc67]"
+			>
+				Abrir ruta de estudio →
+			</a>
+		</div>
 
 		<div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
 			{

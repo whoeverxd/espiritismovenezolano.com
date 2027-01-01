@@ -159,6 +159,36 @@ export const ESTADOS_EDITORIALES = {
 
 export type EstadoEditorial = keyof typeof ESTADOS_EDITORIALES;
 
+export const BLOQUES_FUNDAMENTOS = {
+	'contexto-y-planos': {
+		titulo: 'Historia, planos y vías de contacto',
+		descripcion:
+			'Recorrido por los antecedentes históricos de la mediumnidad, la noción de planos de conciencia, el plano astral y las distintas formas de conexión espiritual.',
+	},
+	'conciencia-y-canal': {
+		titulo: 'Canalización, ruido interno y conciencia',
+		descripcion:
+			'Qué implica abrir un canal consciente, cómo limpiar el ruido mental y emocional, y la relación entre registros akáshicos, sombra, yo supraconsciente y maestro interior.',
+	},
+	'entidades-y-discernimiento': {
+		titulo: 'Entidades, preparación y discernimiento',
+		descripcion:
+			'Clasificación de entidades espirituales, preparación previa del espacio y la mente, criterios para verificar un mensaje y práctica serena de relajación y meditación.',
+	},
+} as const;
+
+export type BloqueFundamento = keyof typeof BLOQUES_FUNDAMENTOS;
+
+export const CATEGORIAS_RELATO = {
+	milagro: 'Milagro atribuido',
+	testimonio: 'Testimonio familiar',
+	'promesa-cumplida': 'Promesa cumplida',
+	'sueno-senal': 'Sueño o señal',
+	'portal-sorte': 'Crónica de Sorte',
+} as const;
+
+export type CategoriaRelato = keyof typeof CATEGORIAS_RELATO;
+
 export const SECCIONES_PORTAL = [
 	{
 		slug: 'enciclopedia',
@@ -207,6 +237,22 @@ export const SECCIONES_PORTAL = [
 		short: 'Oraciones',
 		description:
 			'Oraciones y plegarias clasificadas por tradición, figura o contexto, con su procedencia documentada.',
+	},
+	{
+		slug: 'relatos',
+		href: '/relatos',
+		title: 'Relatos y milagros',
+		short: 'Relatos',
+		description:
+			'Anécdotas, promesas cumplidas, sueños y testimonios de tradición oral sobre los espíritus en Venezuela.',
+	},
+	{
+		slug: 'fundamentos',
+		href: '/fundamentos',
+		title: 'Fundamentos y canalización',
+		short: 'Fundamentos',
+		description:
+			'Ruta de 14 lecturas encadenadas sobre planos, canalización, ruido interno, entidades, discernimiento y meditación consciente.',
 	},
 ] as const;
 

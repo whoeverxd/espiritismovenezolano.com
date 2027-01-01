@@ -41,69 +41,68 @@ const tradInfo = TRADICIONES[tradicion];
 const estadoInfo = ESTADOS_EDITORIALES[estadoEditorial];
 ---
 
-<div class="my-6 rounded-xl border border-border bg-surface p-4 text-xs text-ink-muted sm:p-5">
-	<div class="flex flex-wrap items-center gap-2">
-		<span
-			data-pagefind-filter="Sección"
-			class="rounded-full bg-forest/10 px-2.5 py-1 font-semibold text-forest"
-		>
-			{seccion}
-		</span>
-		<a
-			href={`/tradiciones/${tradicion}/`}
-			data-pagefind-filter="Tradición"
-			class="rounded-full bg-ivory-dark px-2.5 py-1 font-medium text-ink transition-colors hover:bg-forest hover:text-ivory"
-		>
-			{tradInfo.short}
-		</a>
-		<span
-			data-pagefind-filter="Fuente"
-			class="rounded-full border border-border bg-ivory px-2.5 py-1 text-ink-muted"
-		>
-			{TIPOS_FUENTE[fuenteTipo]}
-		</span>
-		{
-			nivel && (
-				<span
-					data-pagefind-filter="Nivel"
-					class="rounded-full border border-border bg-ivory px-2.5 py-1 text-ink-muted"
-				>
-					Nivel: {NIVELES[nivel]}
-				</span>
-			)
-		}
+<div class="my-7 border-y border-border py-5 text-sm text-ink-muted">
+	<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs">
+		<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+			<span data-pagefind-filter="Sección" class="font-semibold text-forest">
+				{seccion}
+			</span>
+			<span aria-hidden="true" class="text-border">·</span>
+			<a
+				href={`/tradiciones/${tradicion}/`}
+				data-pagefind-filter="Tradición"
+				class="font-medium text-ink underline decoration-gold/60 underline-offset-4 transition-colors duration-150 hover:text-forest"
+			>
+				{tradInfo.short}
+			</a>
+			<span aria-hidden="true" class="text-border">·</span>
+			<span data-pagefind-filter="Fuente">{TIPOS_FUENTE[fuenteTipo]}</span>
+			{
+				nivel && (
+					<>
+						<span aria-hidden="true" class="text-border">
+							·
+						</span>
+						<span data-pagefind-filter="Nivel">Nivel {NIVELES[nivel].toLowerCase()}</span>
+					</>
+				)
+			}
+		</div>
+
 		<span
 			class:list={[
-				'ml-auto rounded-full px-2.5 py-1 font-medium',
-				estadoInfo.tone === 'forest' && 'bg-forest/10 text-forest',
-				estadoInfo.tone === 'warning' && 'bg-warning-bg text-warning-text border border-warning-border/40',
-				estadoInfo.tone === 'muted' && 'bg-ivory-dark text-ink-muted',
+				'text-xs font-medium',
+				estadoInfo.tone === 'forest' && 'text-forest',
+				estadoInfo.tone === 'warning' && 'text-earth',
+				estadoInfo.tone === 'muted' && 'text-ink-muted',
 			]}
 		>
 			{estadoInfo.label}
 		</span>
 	</div>
 
-	<dl class="mt-4 grid gap-x-6 gap-y-2 border-t border-border/70 pt-3 sm:grid-cols-2 lg:grid-cols-4">
+	<dl class="mt-4 grid gap-x-6 gap-y-3 border-t border-border/70 pt-4 text-xs sm:grid-cols-2 lg:grid-cols-4">
 		<div>
-			<dt class="text-[11px] uppercase tracking-wide text-ink-muted/80">Región / Contexto</dt>
-			<dd class="font-medium text-ink" data-pagefind-filter="Región">{region}</dd>
+			<dt class="text-ink-muted">Región</dt>
+			<dd class="mt-0.5 font-medium text-ink" data-pagefind-filter="Región">
+				{region}
+			</dd>
 		</div>
 		<div>
-			<dt class="text-[11px] uppercase tracking-wide text-ink-muted/80">Redacción</dt>
-			<dd class="font-medium text-ink">{autor}</dd>
+			<dt class="text-ink-muted">Redacción</dt>
+			<dd class="mt-0.5 font-medium text-ink">{autor}</dd>
 		</div>
 		<div>
-			<dt class="text-[11px] uppercase tracking-wide text-ink-muted/80">Publicación</dt>
-			<dd class="font-medium text-ink">
+			<dt class="text-ink-muted">Publicación</dt>
+			<dd class="mt-0.5 font-medium tabular-nums text-ink">
 				<time datetime={fechaPublicacion.toISOString()}>{formatDateES(fechaPublicacion)}</time>
 			</dd>
 		</div>
 		<div>
-			<dt class="text-[11px] uppercase tracking-wide text-ink-muted/80">Última revisión</dt>
-			<dd class="font-medium text-ink">
+			<dt class="text-ink-muted">Última revisión</dt>
+			<dd class="mt-0.5 font-medium tabular-nums text-ink">
 				<time datetime={fechaRevision.toISOString()}>{formatDateES(fechaRevision)}</time>
-				{revisor && <span class="block text-[11px] font-normal text-ink-muted">Por: {revisor}</span>}
+				{revisor && <span class="block font-normal text-ink-muted">Por {revisor}</span>}
 			</dd>
 		</div>
 	</dl>

@@ -1,0 +1,23 @@
+services:
+  web:
+    container_name: espiritismovenezolano-web
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PUBLIC_ADS_MODE: ${PUBLIC_ADS_MODE:-live}
+        PUBLIC_ADSENSE_CLIENT: ${PUBLIC_ADSENSE_CLIENT:-ca-pub-1564620315765437}
+        PUBLIC_AD_SLOT_LEADERBOARD: ${PUBLIC_AD_SLOT_LEADERBOARD:-}
+        PUBLIC_AD_SLOT_IN_ARTICLE: ${PUBLIC_AD_SLOT_IN_ARTICLE:-}
+        PUBLIC_AD_SLOT_END_ARTICLE: ${PUBLIC_AD_SLOT_END_ARTICLE:-}
+        PUBLIC_AD_SLOT_SIDEBAR: ${PUBLIC_AD_SLOT_SIDEBAR:-}
+        PUBLIC_AD_SLOT_IN_FEED: ${PUBLIC_AD_SLOT_IN_FEED:-}
+    ports:
+      # Expuesto únicamente en localhost para que el Nginx del VPS actúe como proxy inverso con SSL
+      - "127.0.0.1:4321:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/ads.txt >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

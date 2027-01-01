@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import EntryCard from '../../components/EntryCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
 
 const items = (await getCollection('herbolario')).sort((a, b) =>
 	a.data.nombreComun.localeCompare(b.data.nombreComun, 'es')
@@ -17,11 +18,10 @@ const items = (await getCollection('herbolario')).sort((a, b) =>
 		<Breadcrumb items={[{ label: 'Inicio', href: '/' }, { label: 'Herbolario y elementos' }]} />
 
 		<header class="max-w-3xl">
-			<p class="text-xs font-semibold uppercase tracking-widest text-forest">Herbolario</p>
-			<h1 class="mt-2 font-serif text-3xl font-bold text-ink sm:text-4xl">
+			<h1 class="font-serif text-4xl font-bold leading-tight text-ink sm:text-5xl">
 				Herbolario y elementos rituales
 			</h1>
-			<p class="mt-3 text-base leading-relaxed text-ink-muted">
+			<p class="mt-3.5 text-base leading-relaxed text-ink-muted">
 				Fichas de plantas y elementos presentes en la tradición espiritual venezolana. Incluimos
 				nombres regionales, usos atribuidos según las fuentes y advertencias de toxicidad o
 				irritación. No formulamos recomendaciones médicas.
@@ -54,5 +54,7 @@ const items = (await getCollection('herbolario')).sort((a, b) =>
 				))
 			}
 		</div>
+
+		<AdSlot slotId="leaderboard" />
 	</div>
 </BaseLayout>

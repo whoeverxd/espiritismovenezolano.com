@@ -162,6 +162,38 @@ const oraciones = defineCollection({
 	}),
 });
 
+const relatos = defineCollection({
+	loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/relatos' }),
+	schema: z.object({
+		titulo: z.string(),
+		citaDestacada: z.string().optional(),
+		categoria: z.enum([
+			'milagro',
+			'testimonio',
+			'promesa-cumplida',
+			'sueno-senal',
+			'portal-sorte',
+		]),
+		entidadInvocada: z.string(),
+		narrador: z.string(),
+		lugar: z.string(),
+		epoca: z.string().optional(),
+		...baseEditorialFields,
+	}),
+});
+
+const fundamentos = defineCollection({
+	loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/fundamentos' }),
+	schema: z.object({
+		orden: z.number().int().min(1),
+		titulo: z.string(),
+		bloque: z.enum(['contexto-y-planos', 'conciencia-y-canal', 'entidades-y-discernimiento']),
+		ideaClave: z.string(),
+		tiempoLectura: z.string().default('5 min'),
+		...baseEditorialFields,
+	}),
+});
+
 const glosario = defineCollection({
 	loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/glosario' }),
 	schema: z.object({
@@ -182,5 +214,7 @@ export const collections = {
 	historia,
 	aprendizaje,
 	oraciones,
+	relatos,
+	fundamentos,
 	glosario,
 };

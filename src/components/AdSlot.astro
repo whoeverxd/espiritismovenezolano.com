@@ -1,24 +1,76 @@
 ---
+import {
+	ADSENSE_CLIENT,
+	ADS_MODE,
+	AD_SLOT_IDS,
+	AD_SLOT_SPECS,
+	type AdSlotPlacement,
+} from '../lib/ads';
+
 interface Props {
-	slotId: 'in-article' | 'end-article' | 'sidebar';
+	slotId: AdSlotPlacement;
+	adSlot?: string;
 	label?: string;
+	compactMargin?: boolean;
 }
 
-const { slotId, label = 'Publicidad' } = Astro.props;
-const adsEnabled = import.meta.env.PUBLIC_ADS_ENABLED === 'true';
+const { slotId, adSlot, label = 'Publicidad', compactMargin = false } = Astro.props;
+
+const spec = AD_SLOT_SPECS[slotId];
+const resolvedAdSlot = adSlot ?? AD_SLOT_IDS[slotId];
+const isLive = ADS_MODE === 'live' && Boolean(ADSENSE_CLIENT) && Boolean(resolvedAdSlot);
+const isPreview = ADS_MODE === 'preview';
+const shouldRender = isLive || isPreview;
 ---
 
 {
-	adsEnabled && (
+	shouldRender && (
 		<aside
 			aria-label={label}
-			data-ad-slot={slotId}
+			data-ad-placement={slotId}
 			data-pagefind-ignore
-			class="my-8 rounded-xl border border-dashed border-border bg-ivory-dark/50 p-4 text-center"
+			class:list={[
+				'mx-auto w-full',
+				spec.maxWidthClass,
+				compactMargin ? 'my-0' : 'my-10',
+			]}
 		>
-			<p class="text-[10px] font-semibold uppercase tracking-widest text-ink-muted">{label}</p>
-			<div class="mt-2 min-h-[90px] flex items-center justify-center text-xs text-ink-muted">
-				Espacio reservado para anuncio ({slotId})
+			<div class="rounded-2xl border border-border/90 bg-ivory-dark/45 px-3 pb-3.5 pt-2.5">
+				<p class="mb-2 text-center text-[11px] font-medium tracking-[0.06em] uppercase text-ink-muted">
+					{label}
+				</p>
+
+				{isLive ? (
+					<div class:list={['flex w-full items-center justify-center overflow-hidden', spec.minHeightClass]}>
+						<ins
+							class="adsbygoogle block w-full"
+							style="display:block; text-align:center;"
+							data-ad-client={ADSENSE_CLIENT}
+							data-ad-slot={resolvedAdSlot}
+							data-ad-format={spec.adFormat}
+							{...(spec.adLayout ? { 'data-ad-layout': spec.adLayout } : {})}
+							data-full-width-responsive="true"
+						/>
+						<script is:inline>
+							(window.adsbygoogle = window.adsbygoogle || []).push({});
+						</script>
+					</div>
+				) : (
+					<div
+						class:list={[
+							'flex w-full flex-col items-center justify-center rounded-xl border border-dashed border-gold/45 bg-surface/80 px-4 py-5 text-center',
+							spec.minHeightClass,
+						]}
+					>
+						<span class="font-serif text-lg font-semibold text-ink">
+							Espacio Google AdSense
+						</span>
+						<span class="mt-1 text-xs text-ink-muted">{spec.dimensionsLabel}</span>
+						<span class="mt-2.5 rounded-full bg-ivory-dark px-3 py-1 text-[11px] font-medium text-earth">
+							slot: {slotId}
+						</span>
+					</div>
+				)}
 			</div>
 		</aside>
 	)
