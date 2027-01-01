@@ -64,9 +64,13 @@ const Tag = asLink ? 'a' : 'div';
 		]}
 	>
 		<picture>
-			<source srcset="/images/logo-emblem.webp" type="image/webp" />
+			<source
+				srcset="/images/logo-emblem-160.webp 160w, /images/logo-emblem.webp 512w"
+				sizes={`${pixelSizes[size]}px`}
+				type="image/webp"
+			/>
 			<img
-				src="/images/logo-emblem.png"
+				src="/images/logo-emblem-192.png"
 				alt="Emblema de las Tres Potencias, Espiritismo Venezolano"
 				width={pixelSizes[size]}
 				height={pixelSizes[size]}

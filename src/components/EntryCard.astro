@@ -34,6 +34,10 @@ const {
 } = Astro.props;
 
 const metaLine = [badge, TRADICIONES[tradicion].short, metaExtra].filter(Boolean).join(' · ');
+const cardImgSrcset =
+	imagen && (imagen.startsWith('/images/entidades/') || imagen.startsWith('/images/herbolario/')) && imagen.endsWith('.webp')
+		? `${imagen.replace(/\.webp$/, '-768.webp')} 768w, ${imagen} 1152w`
+		: undefined;
 ---
 
 <article
@@ -43,10 +47,12 @@ const metaLine = [badge, TRADICIONES[tradicion].short, metaExtra].filter(Boolean
 		imagen && (
 			<div class="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-obsidian">
 				<img
-					src={imagen}
+					src={cardImgSrcset ? imagen.replace(/\.webp$/, '-768.webp') : imagen}
+					srcset={cardImgSrcset}
+					sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
 					alt={imagenAlt ?? titulo}
-					width="960"
-					height="540"
+					width="768"
+					height="432"
 					loading="lazy"
 					decoding="async"
 					class="h-full w-full object-cover object-[center_22%] transition-transform duration-500 ease-out group-hover:scale-[1.03]"

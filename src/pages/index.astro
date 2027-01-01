@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EntryCard from '../components/EntryCard.astro';
 import AdSlot from '../components/AdSlot.astro';
+import TypeaheadSearch from '../components/TypeaheadSearch.astro';
 import { getAllEditorialEntries } from '../lib/relations';
 import { SECCIONES_PORTAL, TRADICIONES } from '../lib/taxonomy';
 
@@ -58,37 +59,50 @@ const tresPotencias = [
 <BaseLayout
 	title="Espiritismo Venezolano · Enciclopedia y archivo cultural"
 	description="Archivo cultural y enciclopedia de referencia sobre el espiritismo venezolano: las Tres Potencias, cortes espirituales, herbolario, prácticas, historia y relatos de tradición oral."
+	preloadImage="/images/hero-home-editorial.webp"
+	preloadImageSrcset="/images/hero-home-editorial-800.webp 800w, /images/hero-home-editorial.webp 1600w"
+	preloadImageSizes="100vw"
 >
 	<!-- Acto 1: Hero monumental estilo editorial a sangre completa -->
 	<section
-		class="relative flex min-h-[82dvh] items-center overflow-hidden bg-obsidian text-ivory sm:min-h-[86dvh]"
+		class="relative z-20 flex min-h-[82dvh] items-center bg-obsidian text-ivory sm:min-h-[86dvh]"
 		aria-labelledby="portada-titulo"
 	>
-		<picture class="pointer-events-none absolute inset-0 h-full w-full">
-			<source srcset="/images/hero-home-editorial.webp" type="image/webp" />
-			<img
-				src="/images/hero-home-editorial.jpg"
-				alt="Montañas selváticas venezolanas entre neblina azulada y luz dorada de amanecer reflejada en un río"
-				width="1600"
-				height="900"
-				decoding="async"
-				fetchpriority="high"
-				class="h-full w-full object-cover object-center"
-			/>
-		</picture>
+		<div class="pointer-events-none absolute inset-0 overflow-hidden">
+			<picture class="absolute inset-0 h-full w-full">
+				<source
+					srcset="/images/hero-home-editorial-800.webp 800w, /images/hero-home-editorial.webp 1600w"
+					sizes="100vw"
+					type="image/webp"
+				/>
+				<img
+					src="/images/hero-home-editorial.jpg"
+					alt="Montañas selváticas venezolanas entre neblina azulada y luz dorada de amanecer reflejada en un río"
+					width="1600"
+					height="900"
+					decoding="async"
+					fetchpriority="high"
+					class="h-full w-full object-cover object-center"
+				/>
+			</picture>
 
-		<div
-			aria-hidden="true"
-			class="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/70 via-obsidian/45 to-obsidian/88"
-		>
+			<div
+				aria-hidden="true"
+				class="absolute inset-0 bg-gradient-to-b from-obsidian/70 via-obsidian/45 to-obsidian/88"
+			>
+			</div>
 		</div>
 
 		<div class="relative z-10 mx-auto w-full max-w-5xl px-4 py-20 text-center sm:px-6 sm:py-24">
 			<div class="hero-reveal flex flex-col items-center">
 				<picture class="mb-6 block">
-					<source srcset="/images/logo-emblem.webp" type="image/webp" />
+					<source
+						srcset="/images/logo-emblem-160.webp 160w, /images/logo-emblem.webp 512w"
+						sizes="80px"
+						type="image/webp"
+					/>
 					<img
-						src="/images/logo-emblem.png"
+						src="/images/logo-emblem-192.png"
 						alt="Emblema de las Tres Potencias"
 						width="80"
 						height="80"
@@ -110,41 +124,16 @@ const tresPotencias = [
 					sobre sus hierbas, rezos, conjuros y más.
 				</p>
 
-				<!-- Barra de búsqueda protagonista -->
-				<form
-					action="/buscar/"
-					method="get"
-					role="search"
-					class="mt-9 flex w-full max-w-xl flex-col gap-2 rounded-2xl border border-white/18 bg-[#0c1914]/70 p-1.5 backdrop-blur-md sm:flex-row sm:rounded-full"
-				>
-					<label for="busqueda-inicio" class="sr-only">Buscar en Espiritismo Venezolano</label>
-					<div class="relative flex flex-1 items-center">
-						<svg
-							aria-hidden="true"
-							class="pointer-events-none absolute left-4 h-4 w-4 text-[#c8c2b6]"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="1.8"
-							viewBox="0 0 24 24"
-						>
-							<circle cx="11" cy="11" r="7"></circle>
-							<path d="m20 20-3.5-3.5" stroke-linecap="round"></path>
-						</svg>
-						<input
-							id="busqueda-inicio"
-							type="search"
-							name="q"
-							placeholder="Buscar María Lionza, Sorte, tabaco, ruda, cortes..."
-							class="w-full rounded-full bg-transparent py-3 pl-11 pr-4 text-sm text-ivory placeholder:text-[#c8c2b6]/80 focus:outline-none"
-						/>
-					</div>
-					<button
-						type="submit"
-						class="shrink-0 cursor-pointer rounded-xl bg-gold-light px-6 py-3 text-sm font-semibold text-obsidian transition-colors duration-200 hover:bg-[#e4bc67] focus:outline-none focus-visible:ring-2 focus-visible:ring-ivory sm:rounded-full"
-					>
-						Explorar
-					</button>
-				</form>
+				<!-- Barra de búsqueda protagonista con typeahead (6 resultados con imagen/icono) -->
+				<div class="mt-9 w-full max-w-xl">
+					<TypeaheadSearch
+						id="busqueda-inicio"
+						variant="hero"
+						placeholder="Buscar María Lionza, Sorte, tabaco, ruda, cortes..."
+						buttonLabel="Explorar"
+						maxResults={6}
+					/>
+				</div>
 
 				<!-- Accesos directos limpios en texto -->
 				<nav
@@ -217,10 +206,12 @@ const tresPotencias = [
 
 						<div class="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-obsidian">
 							<img
-								src={figura.imagen}
+								src={figura.imagen.replace(/\.webp$/, '-768.webp')}
+								srcset={`${figura.imagen.replace(/\.webp$/, '-768.webp')} 768w, ${figura.imagen} 1152w`}
+								sizes="(max-width: 1024px) 100vw, 380px"
 								alt={figura.nombre}
-								width="960"
-								height="600"
+								width="768"
+								height="432"
 								loading="lazy"
 								decoding="async"
 								class="h-full w-full object-cover object-[center_20%] transition-transform duration-500 ease-out group-hover:scale-[1.04]"

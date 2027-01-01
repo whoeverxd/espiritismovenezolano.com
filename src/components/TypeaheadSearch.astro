@@ -1,0 +1,427 @@
+---
+interface Props {
+	id: string;
+	placeholder?: string;
+	variant?: 'hero' | 'light' | 'compact';
+	buttonLabel?: string;
+	maxResults?: number;
+	initialQuery?: string;
+	autofocus?: boolean;
+	class?: string;
+}
+
+const {
+	id,
+	placeholder = 'Buscar María Lionza, San Luis Beltrán, tabaco, ruda, cortes...',
+	variant = 'light',
+	buttonLabel = 'Explorar',
+	maxResults = 6,
+	initialQuery = '',
+	autofocus = false,
+	class: className = '',
+} = Astro.props;
+
+const isHero = variant === 'hero';
+const isCompact = variant === 'compact';
+const listboxId = `${id}-listbox`;
+---
+
+<div
+	class:list={['relative w-full text-left', className]}
+	data-typeahead-root
+	data-max-results={String(maxResults)}
+>
+	<form
+		action="/buscar/"
+		method="get"
+		role="search"
+		class:list={[
+			'relative flex w-full items-center',
+			isHero &&
+				'flex-col gap-2 rounded-2xl border border-white/18 bg-[#0c1914]/75 p-1.5 backdrop-blur-md sm:flex-row sm:rounded-full',
+			variant === 'light' &&
+				'flex-col gap-2 rounded-2xl border border-border bg-surface p-1.5 shadow-xs focus-within:border-gold sm:flex-row sm:rounded-full',
+			isCompact && 'rounded-xl border border-border bg-surface focus-within:border-forest',
+		]}
+	>
+		<label for={id} class="sr-only">Buscar en Espiritismo Venezolano</label>
+		<div class="relative flex w-full flex-1 items-center">
+			<svg
+				aria-hidden="true"
+				class:list={[
+					'pointer-events-none absolute h-4 w-4',
+					isCompact ? 'left-3 text-ink-muted' : 'left-4',
+					isHero ? 'text-[#c8c2b6]' : 'text-ink-muted',
+				]}
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.8"
+				viewBox="0 0 24 24"
+			>
+				<circle cx="11" cy="11" r="7"></circle>
+				<path d="m20 20-3.5-3.5" stroke-linecap="round"></path>
+			</svg>
+			<input
+				id={id}
+				type="search"
+				name="q"
+				value={initialQuery}
+				placeholder={placeholder}
+				autocomplete="off"
+				spellcheck="false"
+				autofocus={autofocus || undefined}
+				role="combobox"
+				aria-autocomplete="list"
+				aria-expanded="false"
+				aria-controls={listboxId}
+				data-typeahead-input
+				class:list={[
+					'w-full bg-transparent text-sm focus:outline-none',
+					isHero && 'rounded-full py-3 pl-11 pr-4 text-ivory placeholder:text-[#c8c2b6]/80',
+					variant === 'light' &&
+						'rounded-full py-2.5 pl-11 pr-4 text-ink placeholder:text-ink-muted',
+					isCompact && 'rounded-xl py-2 pl-9 pr-3 text-ink placeholder:text-ink-muted',
+				]}
+			/>
+		</div>
+		{
+			!isCompact && (
+				<button
+					type="submit"
+					class:list={[
+						'w-full shrink-0 cursor-pointer rounded-xl px-6 py-2.5 text-sm font-semibold transition-colors duration-150 focus:outline-none sm:w-auto sm:rounded-full',
+						isHero
+							? 'bg-gold-light py-3 text-obsidian hover:bg-[#e4bc67] focus-visible:ring-2 focus-visible:ring-ivory'
+							: 'bg-forest text-ivory hover:bg-forest-dark focus-visible:ring-2 focus-visible:ring-gold',
+					]}
+				>
+					{buttonLabel}
+				</button>
+			)
+		}
+	</form>
+
+	<!-- Panel desplegable de sugerencias (5–6 filas con imagen o icono, título y descripción) -->
+	<div
+		id={listboxId}
+		role="listbox"
+		aria-label="Sugerencias de búsqueda"
+		hidden
+		data-typeahead-panel
+		class="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-border bg-surface text-ink shadow-[0_24px_56px_rgba(15,29,24,0.22)]"
+	>
+		<ul data-typeahead-list class="divide-y divide-border/70"></ul>
+		<div
+			data-typeahead-footer
+			class="flex items-center justify-between gap-2 border-t border-border bg-ivory/85 px-4 py-2.5 text-xs text-ink-muted"
+		>
+			<span data-typeahead-status></span>
+			<a
+				href="/buscar/"
+				data-typeahead-all
+				class="font-semibold text-forest transition-colors hover:text-earth hover:underline"
+			>
+				Ver todos los resultados →
+			</a>
+		</div>
+	</div>
+</div>
+
+<script>
+	interface SearchItem {
+		href: string;
+		title: string;
+		description: string;
+		section: string;
+		icon: string;
+		image?: string;
+		keywords: string;
+		draft?: boolean;
+	}
+
+	interface IndexedItem extends SearchItem {
+		_title: string;
+		_desc: string;
+		_kw: string;
+		_allWords: string[];
+	}
+
+	const ICONS: Record<string, string> = {
+		book: '<path d="M12 6.5c-2.2-1.5-5.3-1.7-8-1v12.2c2.7-.7 5.8-.5 8 1m0-12.2c2.2-1.5 5.3-1.7 8-1v12.2c-2.7-.7-5.8-.5-8 1m0-12.2v12.2" stroke-linecap="round" stroke-linejoin="round"/>',
+		crown: '<path d="M3.5 17.5h17l1-9.5-5 3.5L12 5.5l-4.5 6-5-3.5 1 9.5Z" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 20h14" stroke-linecap="round"/>',
+		temple: '<path d="M3.5 9.5h17L12 4.5l-8.5 5Z" stroke-linejoin="round"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8M4 18.5h16" stroke-linecap="round"/>',
+		books: '<path d="M5 5.5h3.5v13H5zM9.5 6.5H13v12H9.5zM14.5 6.5l3.2-.8 2.8 11.8-3.2.8z" stroke-linejoin="round"/>',
+		herb: '<path d="M12 20V7" stroke-linecap="round"/><path d="M12 15c-3.5 0-6-2-6.5-5.5 3.2 0 5.5 1.7 6.5 4.2M12 12c3.5 0 6-2 6.5-5.5-3.2 0-5.5 1.7-6.5 4.2" stroke-linecap="round" stroke-linejoin="round"/>',
+		scroll: '<path d="M7 5.5h11a2 2 0 0 1 2 2v1a1.5 1.5 0 0 1-1.5 1.5H17v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1h11" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 5.5a2 2 0 0 0-2 2V17" stroke-linecap="round"/>',
+		hands: '<path d="M12 5.5v11M12 5.5c-1.2 1.5-2.3 3.7-3 6.5l-2.5 5.5 3.5 1 2-3M12 5.5c1.2 1.5 2.3 3.7 3 6.5l2.5 5.5-3.5 1-2-3" stroke-linecap="round" stroke-linejoin="round"/>',
+		flame: '<path d="M12 3.5c2.2 3.2 5.5 5.8 5.5 10a5.5 5.5 0 1 1-11 0c0-2.7 1.4-4.8 2.8-6.4.2 1.6 1 2.6 2 3.1-.3-2.5.1-4.8.7-6.7Z" stroke-linecap="round" stroke-linejoin="round"/>',
+		quill: '<path d="M19.5 4.5c-5.5.5-9.5 3.5-11.5 8.5l-2 5.5 5.5-2c5-2 8-6 8-12Z" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 18.5 14 10.5" stroke-linecap="round"/>',
+		compass: '<circle cx="12" cy="12" r="8.5"/><path d="m15.3 8.7-2 5-4.6 1.6 2-5 4.6-1.6Z" stroke-linejoin="round"/>',
+		glossary: '<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 13.5 10.2 9l1.7 4.5M9 12.2h2.4M13.5 9.5h3l-3 4h3" stroke-linecap="round" stroke-linejoin="round"/>',
+	};
+
+	const normalize = (str: string) =>
+		str
+			.toLowerCase()
+			.normalize('NFD')
+			.replace(/[\u0300-\u036f]/g, '')
+			.replace(/[^a-z0-9\s]/g, ' ')
+			.replace(/\s+/g, ' ')
+			.trim();
+
+	function levenshteinMax2(a: string, b: string): number {
+		if (Math.abs(a.length - b.length) > 2) return 3;
+		const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+		const curr = new Array<number>(b.length + 1);
+		for (let i = 1; i <= a.length; i++) {
+			curr[0] = i;
+			let rowMin = curr[0];
+			for (let j = 1; j <= b.length; j++) {
+				const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+				curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+				if (curr[j] < rowMin) rowMin = curr[j];
+			}
+			if (rowMin > 2) return 3;
+			for (let j = 0; j <= b.length; j++) prev[j] = curr[j];
+		}
+		return prev[b.length];
+	}
+
+	let indexPromise: Promise<IndexedItem[]> | null = null;
+
+	function loadSearchIndex(): Promise<IndexedItem[]> {
+		if (!indexPromise) {
+			indexPromise = fetch('/api/search-index.json')
+				.then((res) => {
+					if (!res.ok) throw new Error('No se pudo cargar el índice');
+					return res.json() as Promise<SearchItem[]>;
+				})
+				.then((items) =>
+					items.map((item) => {
+						const _title = normalize(item.title);
+						const _desc = normalize(item.description);
+						const _kw = normalize(`${item.section} ${item.keywords}`);
+						const _allWords = Array.from(
+							new Set(`${_title} ${_kw}`.split(' ').filter((w) => w.length >= 3))
+						);
+						return { ...item, _title, _desc, _kw, _allWords };
+					})
+				)
+				.catch(() => []);
+		}
+		return indexPromise;
+	}
+
+	function scoreItem(item: IndexedItem, qNorm: string, tokens: string[]): number {
+		let score = 0;
+
+		if (item._title === qNorm) score += 140;
+		else if (item._title.startsWith(qNorm)) score += 95;
+		else if (item._title.includes(qNorm)) score += 70;
+		else if (item._kw.includes(qNorm)) score += 45;
+		else if (item._desc.includes(qNorm)) score += 28;
+
+		let matchedTokens = 0;
+		for (const token of tokens) {
+			if (item._title.includes(token)) {
+				matchedTokens++;
+				const wordStart = item._title.startsWith(token) || item._title.includes(` ${token}`);
+				score += wordStart ? 30 : 20;
+			} else if (item._kw.includes(token)) {
+				matchedTokens++;
+				score += 16;
+			} else if (item._desc.includes(token)) {
+				matchedTokens++;
+				score += 8;
+			} else if (token.length >= 4) {
+				// Tolerancia a pequeños errores de escritura (fuzzy)
+				const maxDist = token.length >= 6 ? 2 : 1;
+				let bestDist = 3;
+				for (const w of item._allWords) {
+					if (w.startsWith(token.slice(0, 2))) {
+						const d = levenshteinMax2(token, w);
+						if (d < bestDist) bestDist = d;
+						if (bestDist === 1) break;
+					}
+				}
+				if (bestDist <= maxDist) {
+					matchedTokens++;
+					score += bestDist === 1 ? 14 : 8;
+				}
+			}
+		}
+
+		if (matchedTokens === 0) return 0;
+		if (tokens.length > 1 && matchedTokens === tokens.length) score += 24;
+		if (score > 0 && !item.draft) score += 6;
+
+		return score;
+	}
+
+	function escapeHtml(text: string): string {
+		return text
+			.replace(/&/g, '&amp;')
+			.replace(/</g, '&lt;')
+			.replace(/>/g, '&gt;')
+			.replace(/"/g, '&quot;');
+	}
+
+	function initTypeahead(root: HTMLElement) {
+		if (root.dataset.typeaheadReady === '1') return;
+		root.dataset.typeaheadReady = '1';
+
+		const input = root.querySelector<HTMLInputElement>('[data-typeahead-input]');
+		const panel = root.querySelector<HTMLElement>('[data-typeahead-panel]');
+		const list = root.querySelector<HTMLUListElement>('[data-typeahead-list]');
+		const statusEl = root.querySelector<HTMLElement>('[data-typeahead-status]');
+		const allLink = root.querySelector<HTMLAnchorElement>('[data-typeahead-all]');
+		const maxResults = Number(root.dataset.maxResults || '6');
+
+		if (!input || !panel || !list) return;
+
+		let activeIndex = -1;
+		let currentResults: IndexedItem[] = [];
+
+		function closePanel() {
+			panel!.hidden = true;
+			input!.setAttribute('aria-expanded', 'false');
+			activeIndex = -1;
+		}
+
+		function updateHighlight() {
+			const links = Array.from(list!.querySelectorAll<HTMLAnchorElement>('[data-typeahead-item]'));
+			links.forEach((el, idx) => {
+				const selected = idx === activeIndex;
+				el.setAttribute('aria-selected', selected ? 'true' : 'false');
+				el.classList.toggle('bg-ivory-dark/75', selected);
+			});
+		}
+
+		function renderResults(query: string, items: IndexedItem[]) {
+			const qNorm = normalize(query);
+			if (!qNorm) {
+				closePanel();
+				return;
+			}
+
+			const tokens = qNorm.split(' ').filter((t) => t.length >= 2 || qNorm.length === 1);
+			const scored = items
+				.map((item) => ({ item, score: scoreItem(item, qNorm, tokens.length ? tokens : [qNorm]) }))
+				.filter((x) => x.score > 0)
+				.sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title, 'es'));
+
+			const total = scored.length;
+			currentResults = scored.slice(0, maxResults).map((x) => x.item);
+			activeIndex = -1;
+
+			if (allLink) {
+				allLink.href = `/buscar/?q=${encodeURIComponent(query.trim())}`;
+			}
+
+			if (currentResults.length === 0) {
+				list!.innerHTML = `
+					<li class="px-4 py-5 text-center text-sm text-ink-muted">
+						No encontramos coincidencias exactas para <strong class="font-semibold text-ink">«${escapeHtml(query.trim())}»</strong>.
+					</li>
+				`;
+				if (statusEl) statusEl.textContent = '0 coincidencias';
+			} else {
+				list!.innerHTML = currentResults
+					.map((item, idx) => {
+						const mediaHtml = item.image
+							? `<img src="${escapeHtml(item.image)}" alt="" width="44" height="44" loading="lazy" decoding="async" class="h-11 w-11 shrink-0 rounded-xl bg-obsidian object-cover object-[center_20%]" />`
+							: `<span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border/80 bg-ivory text-gold"><svg aria-hidden="true" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">${ICONS[item.icon] ?? ICONS.book}</svg></span>`;
+
+						return `
+							<li role="presentation">
+								<a
+									href="${escapeHtml(item.href)}"
+									role="option"
+									aria-selected="false"
+									data-typeahead-item
+									data-index="${idx}"
+									class="flex items-start gap-3.5 px-4 py-3 transition-colors duration-100 hover:bg-ivory-dark/70 focus:bg-ivory-dark/75 focus:outline-none"
+								>
+									${mediaHtml}
+									<span class="min-w-0 flex-1">
+										<span class="flex items-center gap-2">
+											<span class="truncate font-serif text-[1.05rem] font-bold leading-snug text-ink">${escapeHtml(item.title)}</span>
+											<span class="shrink-0 rounded-full border border-border bg-ivory px-2 py-0.5 text-[10.5px] font-semibold text-earth">${escapeHtml(item.section)}</span>
+										</span>
+										<span class="mt-0.5 line-clamp-1 block text-xs leading-relaxed text-ink-muted">${escapeHtml(item.description)}</span>
+									</span>
+								</a>
+							</li>
+						`;
+					})
+					.join('');
+
+				if (statusEl) {
+					statusEl.textContent =
+						total > currentResults.length
+							? `Mostrando ${currentResults.length} de ${total} coincidencias`
+							: `${total} ${total === 1 ? 'coincidencia' : 'coincidencias'}`;
+				}
+			}
+
+			panel!.hidden = false;
+			input!.setAttribute('aria-expanded', 'true');
+		}
+
+		input.addEventListener('focus', () => {
+			loadSearchIndex().then((items) => {
+				if (input.value.trim().length > 0) {
+					renderResults(input.value, items);
+				}
+			});
+		});
+
+		input.addEventListener('input', () => {
+			const val = input.value;
+			if (!val.trim()) {
+				closePanel();
+				return;
+			}
+			loadSearchIndex().then((items) => renderResults(val, items));
+		});
+
+		input.addEventListener('keydown', (event) => {
+			if (panel.hidden || currentResults.length === 0) {
+				if (event.key === 'Escape') closePanel();
+				return;
+			}
+
+			if (event.key === 'ArrowDown') {
+				event.preventDefault();
+				activeIndex = (activeIndex + 1) % currentResults.length;
+				updateHighlight();
+			} else if (event.key === 'ArrowUp') {
+				event.preventDefault();
+				activeIndex = activeIndex <= 0 ? currentResults.length - 1 : activeIndex - 1;
+				updateHighlight();
+			} else if (event.key === 'Enter' && activeIndex >= 0) {
+				event.preventDefault();
+				window.location.href = currentResults[activeIndex].href;
+			} else if (event.key === 'Escape') {
+				event.preventDefault();
+				closePanel();
+			}
+		});
+
+		document.addEventListener('click', (event) => {
+			if (!root.contains(event.target as Node)) {
+				closePanel();
+			}
+		});
+	}
+
+	function bootAll() {
+		document.querySelectorAll<HTMLElement>('[data-typeahead-root]').forEach(initTypeahead);
+	}
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', bootAll);
+	} else {
+		bootAll();
+	}
+</script>
