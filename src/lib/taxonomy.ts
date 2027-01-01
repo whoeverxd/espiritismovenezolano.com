@@ -111,34 +111,60 @@ export const CORTES = {
 	'tres-potencias': {
 		nombre: 'Las Tres Potencias',
 		descripcion:
-			'Núcleo simbólico principal del espiritismo marialioncero venezolano: María Lionza, el Cacique Guaicaipuro y el Negro Felipe.',
+			'Núcleo simbólico rector del espiritismo venezolano que preside las 8 cortes: la Reina María Lionza, el Cacique Guaicaipuro y el Negro Felipe.',
 	},
-	'corte-india': {
-		nombre: 'Corte India',
+	'corte-celestial': {
+		nombre: 'Corte Celestial',
 		descripcion:
-			'Caciques, guerreros y figuras asociadas a la memoria indígena venezolana, la tierra y la protección.',
+			'Devociones cristianas, arcángeles, santos y advocaciones que representan el plano de mayor elevación, oración y amparo en el altar venezolano.',
 	},
-	'corte-medica': {
-		nombre: 'Corte Médica',
+	'corte-africana': {
+		nombre: 'Corte Africana',
 		descripcion:
-			'Médicos históricos y figuras vinculadas en la devoción popular a la salud, el cuidado y el consuelo.',
-	},
-	'corte-libertadora': {
-		nombre: 'Corte Libertadora',
-		descripcion:
-			'Próceres y figuras históricas de la independencia venezolana presentes en la religiosidad popular.',
-	},
-	'corte-negra': {
-		nombre: 'Corte Negra',
-		descripcion:
-			'Entidades vinculadas a la memoria afrovenezolana, la fortaleza y el sincretismo cultural.',
+			'Memoria ancestral africana y afrodescendiente ligada a la fortaleza, la resistencia espiritual, el resguardo y las raíces afrovenezolanas.',
 	},
 	'corte-chamarrera': {
 		nombre: 'Corte Chamarrera',
 		descripcion:
-			'Curanderos, llaneros, campesinos y sabios populares de tradición oral venezolana.',
+			'Curanderos, llaneros, yerbateros y sabios populares de la Venezuela rural, reconocidos por su trato sencillo y el conocimiento de las plantas.',
+	},
+	'corte-medica': {
+		nombre: 'Corte Médica',
+		descripcion:
+			'Médicos históricos y figuras vinculadas en la devoción popular al consuelo en momentos de enfermedad y la claridad para quienes cuidan la salud.',
+	},
+	'corte-vikinga': {
+		nombre: 'Corte Vikinga',
+		descripcion:
+			'Corte trabajada en portales venezolanos, asociada a la fuerza decidida, la templanza y el carácter firme frente a pruebas difíciles.',
+	},
+	'corte-india': {
+		nombre: 'Corte Indígena (Corte India)',
+		descripcion:
+			'Caciques, guerreros y cacicas de la memoria originaria venezolana, vinculados a la defensa de la tierra, la naturaleza y la apertura de caminos.',
+	},
+	'corte-cale': {
+		nombre: 'Corte Calé',
+		descripcion:
+			'Personajes urbanos del siglo XX en Venezuela, recordados en la práctica seria por su franqueza directa y sus consejos preventivos para los jóvenes.',
+	},
+	'corte-libertadora': {
+		nombre: 'Corte Libertadora',
+		descripcion:
+			'Próceres y figuras históricas de la independencia venezolana asociados a la justicia, la rectitud moral y la resolución de causas difíciles.',
 	},
 } as const;
+
+export const OCHO_CORTES_SLUGS = [
+	'corte-celestial',
+	'corte-africana',
+	'corte-chamarrera',
+	'corte-medica',
+	'corte-vikinga',
+	'corte-india',
+	'corte-cale',
+	'corte-libertadora',
+] as const;
 
 export type CorteSlug = keyof typeof CORTES;
 

@@ -16,39 +16,69 @@ interface Props {
 	badge?: string;
 	metaExtra?: string;
 	fechaRevision?: Date;
+	imagen?: string;
+	imagenAlt?: string;
 }
 
-const { href, titulo, resumen, tradicion, fuenteTipo, badge, metaExtra, fechaRevision } =
-	Astro.props;
+const {
+	href,
+	titulo,
+	resumen,
+	tradicion,
+	fuenteTipo,
+	badge,
+	metaExtra,
+	fechaRevision,
+	imagen,
+	imagenAlt,
+} = Astro.props;
 
 const metaLine = [badge, TRADICIONES[tradicion].short, metaExtra].filter(Boolean).join(' · ');
 ---
 
 <article
-	class="group relative flex h-full flex-col justify-between rounded-2xl border border-border bg-surface p-6 transition-colors duration-200 hover:border-gold"
+	class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-200 hover:border-gold"
 >
-	<div>
-		<p class="text-xs font-medium text-earth">{metaLine}</p>
+	{
+		imagen && (
+			<div class="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-obsidian">
+				<img
+					src={imagen}
+					alt={imagenAlt ?? titulo}
+					width="960"
+					height="540"
+					loading="lazy"
+					decoding="async"
+					class="h-full w-full object-cover object-[center_22%] transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+				/>
+			</div>
+		)
+	}
 
-		<h3 class="mt-2.5 font-serif text-[1.4rem] font-bold leading-[1.18] text-ink transition-colors duration-150 group-hover:text-forest">
-			<a href={href} class="no-underline after:absolute after:inset-0 focus:outline-none">
-				{titulo}
-			</a>
-		</h3>
+	<div class="flex flex-1 flex-col justify-between p-6">
+		<div>
+			<p class="text-xs font-medium text-earth">{metaLine}</p>
 
-		<p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{resumen}</p>
-	</div>
+			<h3 class="mt-2.5 font-serif text-[1.4rem] font-bold leading-[1.18] text-ink transition-colors duration-150 group-hover:text-forest">
+				<a href={href} class="no-underline after:absolute after:inset-0 focus:outline-none">
+					{titulo}
+				</a>
+			</h3>
 
-	<div class="mt-5 flex items-center justify-between border-t border-border/75 pt-3.5 text-xs text-ink-muted">
-		<span>{fuenteTipo ? TIPOS_FUENTE[fuenteTipo] : 'Ficha de consulta'}</span>
-		{
-			fechaRevision ? (
-				<time datetime={fechaRevision.toISOString()} class="tabular-nums">
-					{formatDateES(fechaRevision)}
-				</time>
-			) : (
-				<span class="font-semibold text-forest">Leer ficha →</span>
-			)
-		}
+			<p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{resumen}</p>
+		</div>
+
+		<div class="mt-5 flex items-center justify-between border-t border-border/75 pt-3.5 text-xs text-ink-muted">
+			<span>{fuenteTipo ? TIPOS_FUENTE[fuenteTipo] : 'Ficha de consulta'}</span>
+			{
+				fechaRevision ? (
+					<time datetime={fechaRevision.toISOString()} class="tabular-nums">
+						{formatDateES(fechaRevision)}
+					</time>
+				) : (
+					<span class="font-semibold text-forest">Leer ficha →</span>
+				)
+			}
+		</div>
 	</div>
 </article>

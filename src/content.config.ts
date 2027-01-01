@@ -64,14 +64,19 @@ const entidades = defineCollection({
 		corte: z
 			.enum([
 				'tres-potencias',
-				'corte-india',
-				'corte-medica',
-				'corte-libertadora',
-				'corte-negra',
+				'corte-celestial',
+				'corte-africana',
 				'corte-chamarrera',
+				'corte-medica',
+				'corte-vikinga',
+				'corte-india',
+				'corte-cale',
+				'corte-libertadora',
 			])
 			.optional(),
 		nivel: nivelEnum.default('introductorio'),
+		imagen: z.string().optional(),
+		imagenAlt: z.string().optional(),
 		atributosSimbolos: z.array(z.string()).default([]),
 		entidadesRelacionadas: z.array(z.string()).default([]),
 		practicasRelacionadas: z.array(z.string()).default([]),

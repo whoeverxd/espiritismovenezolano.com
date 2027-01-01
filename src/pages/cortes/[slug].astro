@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import EntryCard from '../../components/EntryCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import { CORTES, TIPOS_FIGURA, type CorteSlug } from '../../lib/taxonomy';
 
 export async function getStaticPaths() {
@@ -18,7 +19,11 @@ const entidades = (await getCollection('entidades'))
 	.sort((a, b) => a.data.nombre.localeCompare(b.data.nombre, 'es'));
 ---
 
-<BaseLayout title={`${info.nombre} · Cortes espirituales`} description={info.descripcion}>
+<BaseLayout
+	title={`${info.nombre} · Cortes espirituales`}
+	description={info.descripcion}
+	noindex={entidades.length === 0}
+>
 	<div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
 		<Breadcrumb
 			items={[
@@ -29,31 +34,36 @@ const entidades = (await getCollection('entidades'))
 		/>
 
 		<header class="max-w-3xl">
-			<p class="text-xs font-semibold uppercase tracking-widest text-forest">Corte espiritual</p>
-			<h1 class="mt-2 font-serif text-3xl font-bold text-ink sm:text-4xl">{info.nombre}</h1>
-			<p class="mt-3 text-base leading-relaxed text-ink-muted">{info.descripcion}</p>
+			<h1 class="font-serif text-4xl font-bold leading-tight text-ink sm:text-5xl">
+				{info.nombre}
+			</h1>
+			<p class="mt-3.5 text-base leading-relaxed text-ink-muted">{info.descripcion}</p>
 		</header>
 
 		{
 			entidades.length > 0 ? (
-				<div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-					{entidades.map((entry) => (
-						<EntryCard
-							href={`/enciclopedia/${entry.id}/`}
-							titulo={entry.data.nombre}
-							resumen={entry.data.resumen}
-							tradicion={entry.data.tradicion}
-							fuenteTipo={entry.data.fuenteTipo}
-							badge={TIPOS_FIGURA[entry.data.tipoFigura]}
-							fechaRevision={entry.data.fechaRevision}
-						/>
-					))}
-				</div>
+				<>
+					<div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+						{entidades.map((entry) => (
+							<EntryCard
+								href={`/enciclopedia/${entry.id}/`}
+								titulo={entry.data.nombre}
+								resumen={entry.data.resumen}
+								tradicion={entry.data.tradicion}
+								fuenteTipo={entry.data.fuenteTipo}
+								badge={TIPOS_FIGURA[entry.data.tipoFigura]}
+								fechaRevision={entry.data.fechaRevision}
+								imagen={entry.data.imagen}
+								imagenAlt={entry.data.imagenAlt}
+							/>
+						))}
+					</div>
+					<AdSlot slotId="leaderboard" />
+				</>
 			) : (
-				<div class="mt-8 rounded-xl border border-border bg-surface p-8 text-center">
+				<div class="mt-8 rounded-2xl border border-border bg-surface p-8 text-center">
 					<p class="text-sm text-ink-muted">
-						Esta corte está en proceso de documentación editorial. Pronto publicaremos sus
-						primeras fichas verificadas.
+						Explora otras figuras documentadas en nuestra enciclopedia espiritual.
 					</p>
 					<a
 						href="/enciclopedia/"

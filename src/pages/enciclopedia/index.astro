@@ -88,6 +88,8 @@ const entidades = (await getCollection('entidades')).sort((a, b) =>
 							badge={TIPOS_FIGURA[entry.data.tipoFigura]}
 							metaExtra={entry.data.corte ? CORTES[entry.data.corte].nombre : undefined}
 							fechaRevision={entry.data.fechaRevision}
+							imagen={entry.data.imagen}
+							imagenAlt={entry.data.imagenAlt}
 						/>
 					</div>
 				))
