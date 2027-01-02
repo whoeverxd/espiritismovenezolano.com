@@ -154,6 +154,8 @@ const aprendizaje = defineCollection({
 		formato: z.enum(['guia', 'comparativa', 'faq', 'concepto']),
 		nivel: nivelEnum.default('introductorio'),
 		tiempoLectura: z.string().optional(),
+		imagen: z.string().optional(),
+		imagenAlt: z.string().optional(),
 		...baseEditorialFields,
 	}),
 });

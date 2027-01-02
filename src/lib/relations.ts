@@ -128,6 +128,8 @@ export async function getAllEditorialEntries(): Promise<UnifiedEntry[]> {
 			fechaPublicacion: e.data.fechaPublicacion,
 			fechaRevision: e.data.fechaRevision,
 			destacado: e.data.destacado,
+			imagen: e.data.imagen,
+			imagenAlt: e.data.imagenAlt,
 		})),
 		...oraciones.map((e) => ({
 			id: e.id,

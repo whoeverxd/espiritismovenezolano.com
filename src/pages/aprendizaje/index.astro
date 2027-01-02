@@ -66,6 +66,8 @@ const glosario = await getCollection('glosario');
 						badge={FORMATOS_APRENDIZAJE[entry.data.formato]}
 						metaExtra={NIVELES[entry.data.nivel]}
 						fechaRevision={entry.data.fechaRevision}
+						imagen={entry.data.imagen}
+						imagenAlt={entry.data.imagenAlt}
 					/>
 				))
 			}

@@ -16,7 +16,9 @@ export interface SearchIndexItem {
 function toThumb(img?: string): string | undefined {
 	if (!img) return undefined;
 	if (
-		(img.startsWith('/images/entidades/') || img.startsWith('/images/herbolario/')) &&
+		(img.startsWith('/images/entidades/') ||
+			img.startsWith('/images/herbolario/') ||
+			img.startsWith('/images/aprendizaje/')) &&
 		img.endsWith('.webp') &&
 		!img.endsWith('-768.webp')
 	) {
@@ -145,6 +147,7 @@ export const GET: APIRoute = async () => {
 			description: e.data.resumen,
 			section: 'Aprendizaje',
 			icon: 'compass',
+			image: toThumb(e.data.imagen),
 			keywords: [e.data.formato, ...e.data.etiquetas].filter(Boolean).join(' '),
 		})),
 		...historia.map((e) => ({
