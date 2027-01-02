@@ -61,6 +61,22 @@ const esCaravaca = entry.data.coleccionLibro === 'La Santa Cruz de Caravaca';
 		<p class="mt-4 text-lg leading-relaxed text-ink-muted">{entry.data.resumen}</p>
 	</header>
 
+	{
+		entry.data.imagen && (
+			<figure class="mt-7 overflow-hidden rounded-2xl bg-obsidian">
+				<img
+					src={entry.data.imagen}
+					alt={entry.data.imagenAlt ?? entry.data.titulo}
+					width="1280"
+					height="720"
+					decoding="async"
+					fetchpriority="high"
+					class="aspect-[16/9] w-full object-cover object-center"
+				/>
+			</figure>
+		)
+	}
+
 	<EditorialMeta
 		seccion="Oraciones"
 		tradicion={entry.data.tradicion}

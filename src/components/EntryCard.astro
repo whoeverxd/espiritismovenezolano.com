@@ -38,7 +38,8 @@ const cardImgSrcset =
 	imagen &&
 	(imagen.startsWith('/images/entidades/') ||
 		imagen.startsWith('/images/herbolario/') ||
-		imagen.startsWith('/images/aprendizaje/')) &&
+		imagen.startsWith('/images/aprendizaje/') ||
+		imagen.startsWith('/images/oraciones/')) &&
 	imagen.endsWith('.webp')
 		? `${imagen.replace(/\.webp$/, '-768.webp')} 768w, ${imagen} 1152w`
 		: undefined;

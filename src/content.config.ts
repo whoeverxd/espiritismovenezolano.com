@@ -178,6 +178,8 @@ const oraciones = defineCollection({
 		figuraRelacionada: z.string().optional(),
 		contexto: z.string(),
 		procedencia: z.string(),
+		imagen: z.string().optional(),
+		imagenAlt: z.string().optional(),
 		notaMedica: z.boolean().default(false),
 		...baseEditorialFields,
 	}),

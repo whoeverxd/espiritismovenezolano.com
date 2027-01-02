@@ -18,7 +18,8 @@ function toThumb(img?: string): string | undefined {
 	if (
 		(img.startsWith('/images/entidades/') ||
 			img.startsWith('/images/herbolario/') ||
-			img.startsWith('/images/aprendizaje/')) &&
+			img.startsWith('/images/aprendizaje/') ||
+			img.startsWith('/images/oraciones/')) &&
 		img.endsWith('.webp') &&
 		!img.endsWith('-768.webp')
 	) {
@@ -83,6 +84,7 @@ export const GET: APIRoute = async () => {
 			description: e.data.resumen,
 			section: 'Oraciones',
 			icon: 'hands',
+			image: toThumb(e.data.imagen),
 			keywords: [
 				e.data.figuraRelacionada ?? '',
 				e.data.coleccionLibro ?? '',

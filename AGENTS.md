@@ -18,6 +18,16 @@ Al crear o completar cualquier ficha de espíritu en `src/content/entidades/*.md
 5. Fechas de celebración (sin inventar fechas si no existe una fija documentada).
 6. Oración (si tiene) con enlace directo a su ficha en `/oraciones/` o `/conjuros/`.
 
+## Redacción de artículos de oraciones
+
+Al crear o actualizar cualquier oración en `src/content/oraciones/*.mdx`, aplica **siempre** la regla obligatoria definida en `.agents/rules/articulos-oraciones.md`, garantizando:
+1. Categoría visible del tipo de oración en la parte superior (`Elevación`, `Exorcismo / Liberación`, `Protección y resguardo`, `Descruce y limpieza`, `Claridad y discernimiento`, `Salud / Sanación`, `Hogar, camino y prosperidad` o `Devoción, alabanza y perdón`) reflejada en `categoria` y al inicio de `contexto`.
+2. Procedencia y fuentes explícitas (con mención obligatoria a *La Santa Cruz de Caravaca* y las *rueditas de entrenamiento* cuando provenga de ese libro).
+3. Contexto y preparación sobria sugerida.
+4. Texto completo de la oración con ortografía limpia y cierre tradicional.
+5. Criterio espiritual y notas de prudencia (`notaMedica: true` en toda oración de salud/sanación).
+6. Enlaces internos relacionados hacia `/enciclopedia/`, `/cortes/` o `/conjuros/`.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build
